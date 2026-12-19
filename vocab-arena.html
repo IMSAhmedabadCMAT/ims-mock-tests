@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CMAT 2026 – Vocabulary Arena</title>
+<style>
+  :root{
+    --navy:#27404F; --deep:#1C2E3A; --slate:#3D5A73;
+    --coral:#E76F51; --coral-d:#C85A3E;
+    --ice:#EEF2F5; --ice2:#DCE3E8; --line:#C7D3DC; --ink:#263238;
+    --good:#2E8B57; --good-bg:#E6F4EC; --bad:#C0392B; --bad-bg:#FBEAE7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Verdana,Geneva,sans-serif;background:var(--ice);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%;padding-bottom:40px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 14px}
+  .hidden{display:none!important}
+
+  .top{background:var(--deep);color:#fff;padding:20px 0 24px;position:relative;overflow:hidden}
+  .top::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:var(--coral);opacity:.9}
+  .top .wrap{position:relative;z-index:1}
+  .hd{display:flex;align-items:center;gap:12px}
+  .logo{height:46px;width:auto;background:#fff;border-radius:8px;padding:5px 9px;display:block}
+  .brand{font-size:11px;letter-spacing:2px;font-weight:bold;opacity:.8}
+  .eyebrow{color:var(--coral);font-size:12px;letter-spacing:2px;font-weight:bold;margin-top:10px}
+  h1{font-size:25px;line-height:1.2;margin-top:4px}
+  .sub{font-size:13px;opacity:.8;margin-top:6px}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;box-shadow:0 1px 3px rgba(28,46,58,.06)}
+  h2{font-size:17px;color:var(--navy);margin-bottom:10px}
+  label{display:block;font-size:12px;font-weight:bold;color:var(--slate);margin:14px 0 5px;letter-spacing:.5px}
+  input,select{width:100%;padding:12px;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--coral)}
+  input[readonly]{background:var(--ice)}
+  .btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-size:14px;font-weight:bold;background:var(--coral);color:#fff;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--coral-d)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn.ghost:hover{background:var(--ice)}
+  .btn.block{width:100%;margin-top:20px;padding:14px}
+  .btn.sm{padding:8px 14px;font-size:12px}
+  .err{color:var(--bad);font-size:13px;margin-top:12px;font-weight:bold}
+
+  /* dashboard */
+  .who{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+  .who b{color:var(--navy);font-size:15px}
+  .who span{font-size:12px;color:var(--slate)}
+  .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .sbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 8px;text-align:center}
+  .sbox b{display:block;font-size:21px;color:var(--navy)}
+  .sbox span{font-size:11px;color:var(--slate)}
+  .live-banner{background:var(--coral);color:#fff;border-radius:14px;padding:18px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .live-banner .t{font-size:11px;letter-spacing:2px;font-weight:bold;opacity:.9}
+  .live-banner .n{font-size:17px;font-weight:bold;margin-top:2px}
+  .live-banner .m{font-size:12px;opacity:.9;margin-top:2px}
+  .live-banner .btn{background:#fff;color:var(--coral-d)}
+  .live-banner .btn:hover{background:var(--ice)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;margin-top:12px}
+  .tile{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;min-height:112px;display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:var(--ink)}
+  .tile .d{font-size:11px;letter-spacing:1.5px;font-weight:bold;color:var(--slate)}
+  .tile .sc{font-size:22px;font-weight:bold;color:var(--navy);line-height:1.1}
+  .tile .sc small{font-size:12px;color:var(--slate);font-weight:normal}
+  .tile .st{font-size:11px;color:var(--slate)}
+  .tile.act{cursor:pointer}
+  .tile.act:hover{border-color:var(--coral)}
+  .tile.live{border-color:var(--coral);background:#FFF4F0}
+  .tile.live .st{color:var(--coral-d);font-weight:bold}
+  .tile.done{background:var(--good-bg);border-color:#BFE0CD}
+  .tile.miss{background:var(--ice);border-style:dashed}
+  .tile.lock{opacity:.55;min-height:62px}
+  .legend{font-size:11px;color:var(--slate);margin-top:10px}
+
+  /* test */
+  .bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .bar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+  .bar .dn{font-size:11px;font-weight:bold;letter-spacing:1px;opacity:.85}
+  .timer{font-size:22px;font-weight:bold;letter-spacing:1px;font-variant-numeric:tabular-nums;min-width:78px}
+  .timer.low{color:#FFB4A3;animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.45}}
+  .prog{flex:1;font-size:12px;opacity:.9}
+  .prog .track{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:5px;overflow:hidden}
+  .prog .fill{height:100%;background:var(--coral);width:0;transition:width .2s}
+  .bar .btn{padding:9px 16px;font-size:13px}
+  .palette{display:flex;flex-wrap:wrap;gap:7px}
+  .pal{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:12px;font-weight:bold;color:var(--slate);cursor:pointer}
+  .pal.done{background:var(--navy);border-color:var(--navy);color:#fff}
+  .sec-h{display:flex;align-items:center;gap:10px;margin:26px 0 0}
+  .sec-h .dot{width:12px;height:12px;border-radius:50%;background:var(--coral)}
+  .sec-h h3{font-size:14px;letter-spacing:1px;color:var(--navy)}
+  .q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px;scroll-margin-top:80px}
+  .q .no{font-size:12px;font-weight:bold;color:var(--coral);letter-spacing:1px}
+  .q .stem{margin-top:4px;font-size:15px}
+  .q .stem b{color:var(--navy)}
+  .q .note{font-size:12px;color:var(--slate);margin-top:4px;font-style:italic}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .opt{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:11px 12px;font:inherit;font-size:14px;background:#fff;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink);transition:.12s}
+  .opt:hover{border-color:var(--slate);background:var(--ice)}
+  .opt .l{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ice2);color:var(--navy);font-size:12px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .opt.sel,.opt.sel:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+  .opt.sel .l{background:var(--coral);color:#fff}
+
+  /* result + review */
+  .score-big{text-align:center;padding:10px 0}
+  .score-big .n{font-size:54px;font-weight:bold;color:var(--navy);line-height:1}
+  .score-big .n small{font-size:20px;color:var(--slate)}
+  .band{display:inline-block;margin-top:10px;padding:6px 16px;border-radius:20px;background:var(--coral);color:#fff;font-weight:bold;font-size:14px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .stat{border-radius:10px;padding:12px;text-align:center;font-size:12px}
+  .stat b{display:block;font-size:22px}
+  .stat.c{background:var(--good-bg);color:var(--good)} .stat.w{background:var(--bad-bg);color:var(--bad)} .stat.s{background:var(--ice);color:var(--slate)}
+  .secrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ice2);font-size:13px}
+  .secrow:last-child{border:0}
+  .saved{font-size:12px;color:var(--good);text-align:center;margin-top:12px;font-weight:bold}
+  .info{background:#FFF6E5;border:1px solid #F0D9A8;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:12px}
+  .rv{border-left:5px solid var(--line)}
+  .rv.ok{border-left-color:var(--good)} .rv.no{border-left-color:var(--bad)} .rv.sk{border-left-color:var(--slate)}
+  .rv .opt{cursor:default}
+  .rv .opt:hover{background:#fff;border-color:var(--line)}
+  .opt.right,.opt.right:hover{border-color:var(--good);background:var(--good-bg);color:var(--ink)}
+  .opt.right .l{background:var(--good);color:#fff}
+  .opt.wrong,.opt.wrong:hover{border-color:var(--bad);background:var(--bad-bg);color:var(--ink)}
+  .opt.wrong .l{background:var(--bad);color:#fff}
+  .tag{display:inline-block;margin-top:10px;font-size:12px;padding:4px 10px;border-radius:6px;background:var(--ice);color:var(--navy);font-weight:bold}
+
+  .ov{position:fixed;inset:0;background:rgba(28,46,58,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal{background:#fff;border-radius:16px;padding:24px;max-width:390px;width:100%;text-align:center}
+  .modal h2{margin-bottom:8px}
+  .modal p{font-size:13px;color:var(--slate)}
+  .modal .row{display:flex;gap:10px;margin-top:18px}
+  .modal .row .btn{flex:1}
+  .spin{width:34px;height:34px;border:4px solid var(--ice2);border-top-color:var(--coral);border-radius:50%;margin:0 auto 12px;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  @media(max-width:560px){
+    h1{font-size:21px}
+    .sum{grid-template-columns:repeat(2,1fr)}
+    .opts{grid-template-columns:1fr}
+    .bar .btn{padding:8px 12px}
+    .prog .txt{display:none}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .top::after{width:110px;height:110px;right:-45px;top:-45px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="hd"><img class="logo" src="ims-logo.png" alt="IMS Ahmedabad" onerror="this.style.display='none';document.getElementById('brandTxt').style.display='block'"><div class="brand" id="brandTxt" style="display:none">IMS AHMEDABAD</div></div>
+    <div class="eyebrow">CMAT 2026 · VOCABULARY ARENA</div>
+    <h1>50-Day Vocabulary Arena</h1>
+    <div class="sub">One test a day · your scores, all in one place</div>
+  </div>
+</header>
+
+<!-- ============ LOGIN ============ -->
+<main id="vLogin" class="wrap hidden">
+  <div class="card">
+    <h2>Sign in</h2>
+    <div id="fieldsText">
+      <label for="fBatch">BATCH</label>
+      <input id="fBatch" type="text" placeholder="e.g. 27CNS01" autocomplete="off" autocapitalize="characters">
+      <label for="fName">FULL NAME</label>
+      <input id="fName" type="text" placeholder="Your name as per IMS records" autocomplete="off">
+      <label for="fPin">IMS PIN</label>
+      <input id="fPin" type="text" inputmode="numeric" placeholder="Your IMS PIN" autocomplete="off">
+    </div>
+    <div id="fieldsRoster" class="hidden">
+      <label for="rBatch">BATCH</label><select id="rBatch"></select>
+      <label for="rName">NAME</label><select id="rName"></select>
+      <label for="rPin">IMS PIN</label><input id="rPin" type="text" readonly>
+    </div>
+    <div id="loginErr" class="err hidden"></div>
+    <button id="btnLogin" class="btn block">Continue</button>
+  </div>
+</main>
+
+<!-- ============ DASHBOARD ============ -->
+<main id="vDash" class="wrap hidden">
+  <div class="who">
+    <div><b id="meName"></b><br><span id="meBatch"></span></div>
+    <button id="btnSwitch" class="btn ghost sm">Not you? Switch</button>
+  </div>
+  <div class="sum">
+    <div class="sbox"><b id="sTotal">0</b><span>Total score</span></div>
+    <div class="sbox"><b id="sAtt">0</b><span>Days attempted</span></div>
+    <div class="sbox"><b id="sAvg">–</b><span>Average</span></div>
+    <div class="sbox"><b id="sMiss">0</b><span>Days missed</span></div>
+  </div>
+  <div id="liveBox"></div>
+  <div class="card" style="padding:16px">
+    <h2 style="margin-bottom:0">All days</h2>
+    <div id="grid" class="grid"></div>
+    <div class="legend">Correct answers unlock for each day after that exam is closed.</div>
+  </div>
+  <div id="dashErr" class="err hidden"></div>
+</main>
+
+<!-- ============ TEST ============ -->
+<section id="vTest" class="hidden">
+  <div class="bar">
+    <div class="wrap">
+      <div><div class="dn" id="tDay">DAY 1</div><div id="timer" class="timer">15:00</div></div>
+      <div class="prog">
+        <span class="txt"><span id="progTxt">0</span> / <span id="progN">0</span> answered</span>
+        <div class="track"><div id="progFill" class="fill"></div></div>
+      </div>
+      <button id="btnSubmit" class="btn">Submit</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="card" style="margin-top:14px">
+      <h2 style="font-size:13px">Jump to question</h2>
+      <div id="palette" class="palette"></div>
+    </div>
+    <div id="paper"></div>
+    <button id="btnSubmit2" class="btn block">Submit Test</button>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="vResult" class="hidden">
+  <div class="wrap">
+    <div class="card">
+      <div class="score-big">
+        <div style="font-size:12px;letter-spacing:2px;font-weight:bold;color:var(--coral)" id="rDay"></div>
+        <div class="n"><span id="rScore">0</span><small> / <span id="rMax">0</span></small></div>
+        <div id="rBand" class="band"></div>
+      </div>
+      <div class="stats">
+        <div class="stat c"><b id="rC">0</b>Correct</div>
+        <div class="stat w"><b id="rW">0</b>Wrong</div>
+        <div class="stat s"><b id="rS">0</b>Unattempted</div>
+      </div>
+      <div id="rDup" class="info hidden">You had already submitted this day, so this is your saved result.</div>
+      <div class="saved">✓ Your response has been saved</div>
+      <div class="info">Correct answers and your rank appear on the dashboard once the exam is closed.</div>
+    </div>
+    <div class="card"><h2>Section-wise score</h2><div id="rSections"></div></div>
+    <button id="btnBack" class="btn block">Back to dashboard</button>
+  </div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section id="vReview" class="hidden">
+  <div class="wrap">
+    <div class="card">
+      <div class="score-big" style="padding:0">
+        <div style="font-size:12px;letter-spacing:2px;font-weight:bold;color:var(--coral)" id="vvDay"></div>
+        <div class="n" style="font-size:40px"><span id="vvScore"></span><small> / <span id="vvMax"></span></small></div>
+        <div id="vvRank" style="font-size:13px;color:var(--slate);margin-top:6px"></div>
+      </div>
+    </div>
+    <div id="review"></div>
+    <button id="btnBack2" class="btn block">Back to dashboard</button>
+  </div>
+</section>
+
+<!-- overlays -->
+<div id="ovConfirm" class="ov hidden">
+  <div class="modal">
+    <h2 id="cTitle">Submit the test?</h2>
+    <p id="confirmTxt"></p>
+    <div class="row">
+      <button id="cNo" class="btn ghost">Go back</button>
+      <button id="cYes" class="btn">Yes</button>
+    </div>
+  </div>
+</div>
+<div id="ovBusy" class="ov hidden">
+  <div class="modal">
+    <div id="bSpin" class="spin"></div>
+    <h2 id="bTitle">Please wait…</h2>
+    <p id="bMsg"></p>
+    <div id="bRow" class="row hidden"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   SETTINGS: only these two need your attention
+   ===================================================================== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKglLFQJpJFE_-TMPXb4jJOZalbEaAH6c8lvVjj_i1G2eLkXxlb6Ybgf5PgUDAfIgL/exec";   // Apps Script Web app URL (ends with /exec)
+
+/* Optional roster. Leave {} for plain text boxes (Batch, Name, IMS PIN).
+   If filled, students pick Batch first and then their Name from a dropdown:
+   const ROSTER = { "27CNS01": [ {n:"Student Name", p:"1234"}, ... ], "27CNS02": [ ... ] };  */
+const ROSTER = {};
+/* ===================================================================== */
+
+const LS_ID = "va_id", L = ["A","B","C","D"];
+let me = null, days = [], cur = null, poll = null, tick = null, dashTimer = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = s => esc(s).replace(/&lt;(\/?)(b|i|u)&gt;/g,"<$1$2>").replace(/&lt;br\s*\/?&gt;/g,"<br>");
+const lsGet = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } };
+const lsSet = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const lsDel = k => { try{ localStorage.removeItem(k); }catch(e){} };
+
+function view(id){
+  ["vLogin","vDash","vTest","vResult","vReview"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+  window.scrollTo(0,0);
+  clearInterval(dashTimer);
+  if (id === "vDash") dashTimer = setInterval(() => { if (!document.hidden) loadDash(true); }, 45000);
+}
+
+async function api(action, data){
+  let r, j;
+  try{
+    r = await fetch(SCRIPT_URL, {method:"POST", redirect:"follow",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},          // text/plain avoids a CORS preflight on Apps Script
+      body: JSON.stringify({action, ...data})});
+    j = await r.json();
+  }catch(e){ const x = new Error("Could not reach the server. Check your internet connection."); x.net = true; throw x; }
+  if (!j.ok){ const x = new Error(j.error || "Server error"); x.server = true; throw x; }
+  return j;
+}
+
+/* busy / message overlay */
+function busy(title, msg){ $("bSpin").classList.remove("hidden"); $("bTitle").textContent = title; $("bMsg").textContent = msg || ""; $("bRow").classList.add("hidden"); $("ovBusy").classList.remove("hidden"); }
+function unbusy(){ $("ovBusy").classList.add("hidden"); }
+function notice(title, msg, buttons){
+  $("bSpin").classList.add("hidden"); $("bTitle").textContent = title; $("bMsg").textContent = msg;
+  const row = $("bRow"); row.innerHTML = ""; row.classList.remove("hidden");
+  (buttons || [{t:"OK", f:unbusy}]).forEach(b => { const x = document.createElement("button"); x.className = "btn" + (b.ghost ? " ghost" : ""); x.textContent = b.t; x.onclick = b.f; row.appendChild(x); });
+  $("ovBusy").classList.remove("hidden");
+}
+function confirmBox(title, msg, yes, then){
+  $("cTitle").textContent = title; $("confirmTxt").textContent = msg; $("cYes").textContent = yes || "Yes";
+  $("ovConfirm").classList.remove("hidden");
+  $("cNo").onclick = () => $("ovConfirm").classList.add("hidden");
+  $("cYes").onclick = () => { $("ovConfirm").classList.add("hidden"); then(); };
+}
+
+/* ---------------- login ---------------- */
+const useRoster = Object.keys(ROSTER).length > 0;
+if (useRoster){
+  $("fieldsText").classList.add("hidden"); $("fieldsRoster").classList.remove("hidden");
+  const rb = $("rBatch"), rn = $("rName"), rp = $("rPin");
+  rb.innerHTML = '<option value="">Select batch</option>' + Object.keys(ROSTER).map(b => `<option>${esc(b)}</option>`).join("");
+  rb.onchange = () => { const list = ROSTER[rb.value] || []; rn.innerHTML = '<option value="">Select your name</option>' + list.map((s,i) => `<option value="${i}">${esc(s.n)}</option>`).join(""); rp.value = ""; };
+  rn.onchange = () => { const s = (ROSTER[rb.value] || [])[rn.value]; rp.value = s ? s.p : ""; };
+  rb.onchange();
+}
+function readLogin(){
+  if (useRoster){ const b = $("rBatch").value, s = (ROSTER[b] || [])[$("rName").value]; return s ? {batch:b, name:s.n, pin:String(s.p)} : null; }
+  const d = {batch:$("fBatch").value.trim(), name:$("fName").value.trim(), pin:$("fPin").value.trim()};
+  return (d.batch && d.name && d.pin) ? d : null;
+}
+$("btnLogin").onclick = () => {
+  const d = readLogin(), e = $("loginErr");
+  if (!d){ e.textContent = "Please fill in your batch, name and IMS PIN."; e.classList.remove("hidden"); return; }
+  if (SCRIPT_URL.indexOf("http") !== 0){ e.textContent = "This page is not connected yet (SCRIPT_URL is missing)."; e.classList.remove("hidden"); return; }
+  e.classList.add("hidden"); me = d; lsSet(LS_ID, d); loadDash();
+};
+$("btnSwitch").onclick = () => { lsDel(LS_ID); me = null; view("vLogin"); };
+$("btnBack").onclick = $("btnBack2").onclick = () => loadDash();
+
+/* ---------------- dashboard ---------------- */
+async function loadDash(silent){
+  if (!silent){ view("vDash"); busy("Loading your dashboard…"); }
+  try{
+    const r = await api("dashboard", me);
+    days = r.days; me = r.me; lsSet(LS_ID, me);
+    $("dashErr").classList.add("hidden");
+    if (!silent) unbusy();
+    if ($("vDash").classList.contains("hidden")) view("vDash");
+    renderDash();
+  }catch(e){
+    if (silent) return;
+    notice(e.net ? "No connection" : "Could not load", e.message, [{t:"Try again", f:() => loadDash()}, {t:"Switch student", ghost:true, f:() => { unbusy(); $("btnSwitch").click(); }}]);
+  }
+}
+
+function renderDash(){
+  $("meName").textContent = me.name; $("meBatch").textContent = "Batch " + me.batch + " · PIN " + me.pin;
+  let tot = 0, att = 0, pct = 0, miss = 0, endedN = 0;
+  days.forEach(d => {
+    if (d.done){ att++; tot += d.done.score; pct += d.done.max ? d.done.score / d.done.max : 0; }
+    if (d.state === "ended"){ endedN++; if (!d.done) miss++; }
+  });
+  $("sTotal").textContent = tot; $("sAtt").textContent = att; $("sMiss").textContent = miss;
+  $("sAvg").textContent = att ? Math.round(pct / att * 100) + "%" : "–";
+
+  const live = days.filter(d => d.state === "live");
+  $("liveBox").innerHTML = live.map(d => {
+    const lbl = d.done ? "Submitted" : (d.inProgress ? "Resume" : "Start now");
+    return `<div class="live-banner"><div><div class="t">● LIVE NOW</div><div class="n">Day ${d.day} · ${esc(d.title)}</div><div class="m">${d.qn} questions · ${d.minutes} minutes</div></div>` +
+           (d.done ? `<span style="font-weight:bold">✓ Submitted · ${d.done.score}/${d.done.max}</span>` : `<button class="btn" data-open="${d.day}">${lbl}</button>`) + `</div>`;
+  }).join("");
+
+  $("grid").innerHTML = days.map(d => {
+    let cls = "tile", st = "", sc = "", act = "";
+    if (d.done){
+      cls += " done"; sc = `<div class="sc">${d.done.score}<small> / ${d.done.max}</small></div>`;
+      if (d.state === "ended"){ st = `Rank ${d.done.rank} of ${d.done.of} · tap to review`; act = `data-review="${d.day}"`; cls += " act"; }
+      else st = "Submitted ✓";
+    } else if (d.state === "live"){ cls += " live act"; st = d.inProgress ? "● In progress · Resume" : "● LIVE · Start"; act = `data-open="${d.day}"`; }
+    else if (d.state === "ended"){ cls += " miss"; st = "Missed"; }
+    else if (d.state === "upcoming"){ cls += " lock"; st = "Coming up"; }
+    else { cls += " lock"; st = "Not ready"; }
+    return `<button class="${cls}" ${act}><span class="d">DAY ${d.day}</span>${sc}<span class="st">${st}</span></button>`;
+  }).join("");
+}
+
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o){ openDay(+o.dataset.open); return; }
+  const r = e.target.closest("[data-review]"); if (r){ openReview(+r.dataset.review); return; }
+});
+
+/* ---------------- start a test ---------------- */
+function openDay(day){
+  const d = days.find(x => x.day === day);
+  const go = async () => {
+    busy("Opening Day " + day + "…");
+    try{
+      const r = await api("start", {...me, day});
+      unbusy();
+      if (r.done){ showResult(r.result, true); return; }
+      beginTest(r);
+    }catch(err){ notice("Could not open the test", err.message, [{t:"OK", f:() => { unbusy(); loadDash(true); }}]); }
+  };
+  if (d && d.inProgress) go();
+  else confirmBox("Start Day " + day + "?", `You get ${d ? d.minutes : ""} minutes once you press Start. You have one attempt.`, "Start", go);
+}
+
+function beginTest(r){
+  const saved = lsGet(`va_ans_${me.pin}_${r.day}`);
+  cur = {day:r.day, title:r.title, qs:r.questions, deadline:r.deadline, off:r.serverNow - Date.now(),
+         answers:(saved && saved.length === r.questions.length) ? saved : Array(r.questions.length).fill(""), finishing:false};
+  $("tDay").textContent = "DAY " + r.day;
+  $("progN").textContent = cur.qs.length;
+  let html = "", last = null;
+  cur.qs.forEach((q,i) => {
+    if (q.section !== last){ last = q.section; if (q.section) html += `<div class="sec-h"><span class="dot"></span><h3>SECTION ${esc(q.section.toUpperCase())}</h3></div>`; }
+    html += `<div class="q" id="q${i}"><div class="no">Q${i+1}</div><div class="stem">${fmt(q.q)}</div>` + (q.note ? `<div class="note">${esc(q.note)}</div>` : "") +
+            `<div class="opts">` + q.o.map((t,k) => `<button class="opt" data-q="${i}" data-k="${k}"><span class="l">${L[k]}</span><span>${fmt(t)}</span></button>`).join("") + `</div></div>`;
+  });
+  $("paper").innerHTML = html;
+  $("palette").innerHTML = cur.qs.map((_,i) => `<button class="pal" id="p${i}" data-j="${i}">${i+1}</button>`).join("");
+  view("vTest"); paint(); runTimer();
+  clearInterval(poll); poll = setInterval(checkStatus, 60000);
+}
+
+function paint(){
+  let done = 0;
+  cur.answers.forEach((a,i) => {
+    document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(b => b.classList.toggle("sel", L[b.dataset.k] === a));
+    $("p"+i).classList.toggle("done", !!a); if (a) done++;
+  });
+  $("progTxt").textContent = done; $("progFill").style.width = (done / cur.qs.length * 100) + "%";
+  return done;
+}
+
+document.addEventListener("click", e => {
+  if (!cur || $("vTest").classList.contains("hidden") || cur.finishing) return;
+  const o = e.target.closest(".opt[data-q]");
+  if (o){ const i = +o.dataset.q, a = L[+o.dataset.k]; cur.answers[i] = cur.answers[i] === a ? "" : a; lsSet(`va_ans_${me.pin}_${cur.day}`, cur.answers); paint(); return; }
+  const p = e.target.closest(".pal"); if (p) $("q"+p.dataset.j).scrollIntoView({behavior:"smooth", block:"center"});
+});
+
+function remaining(){ return Math.max(0, Math.round((cur.deadline - (Date.now() + cur.off)) / 1000)); }
+function runTimer(){
+  clearInterval(tick);
+  const t = $("timer");
+  const draw = () => {
+    const r = remaining();
+    t.textContent = String(Math.floor(r/60)).padStart(2,"0") + ":" + String(r%60).padStart(2,"0");
+    t.classList.toggle("low", r <= 120);
+    if (r <= 0){ clearInterval(tick); finish(true); }
+  };
+  draw(); tick = setInterval(draw, 500);
+}
+
+async function checkStatus(){          // the admin may close the exam while students are still writing
+  if (!cur || cur.finishing) return;
+  try{ const s = await api("status", {day:cur.day}); if (s.status !== "Live") finish(true); }catch(e){}
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkStatus(); });
+
+/* ---------------- submit ---------------- */
+function askSubmit(){
+  const left = cur.qs.length - paint();
+  confirmBox("Submit the test?", left ? `You have ${left} unattempted question${left>1?"s":""}. You cannot change answers after submitting.` : "All questions are answered. You cannot change answers after submitting.", "Submit", () => finish(false));
+}
+$("btnSubmit").onclick = $("btnSubmit2").onclick = () => { if (cur && !cur.finishing) askSubmit(); };
+
+function finish(auto){
+  if (!cur || cur.finishing) return;
+  cur.finishing = true; clearInterval(tick); clearInterval(poll);
+  if (auto) $("ovConfirm").classList.add("hidden");
+  send(auto);
+}
+
+async function send(auto){
+  busy("Saving your response…", auto ? "Time is up, so we are submitting your answers." : "Please keep this page open.");
+  try{
+    const res = await api("submit", {...me, day:cur.day, answers:cur.answers, auto:!!auto});
+    lsDel(`va_ans_${me.pin}_${cur.day}`);
+    unbusy(); showResult(res, false);
+  }catch(e){
+    if (e.net) notice("Could not save yet", "Check your internet connection and tap Try again. Your answers are safe on this device.", [{t:"Try again", f:() => send(auto)}]);
+    else notice("Could not record this attempt", e.message, [{t:"Back to dashboard", f:() => { unbusy(); cur = null; loadDash(); }}]);
+  }
+}
+
+/* ---------------- result ---------------- */
+function bandOf(p){
+  if (p >= 90) return "Excellent";
+  if (p >= 75) return "Very Good";
+  if (p >= 55) return "Good, but needs revision";
+  if (p >= 35) return "Needs improvement";
+  return "Relearn and revise this day's words";
+}
+function showResult(res, dup){
+  view("vResult"); cur = null; clearInterval(tick); clearInterval(poll);
+  $("rDay").textContent = "DAY " + res.day;
+  $("rScore").textContent = res.score; $("rMax").textContent = res.max;
+  $("rBand").textContent = bandOf(res.max ? res.score / res.max * 100 : 0);
+  $("rC").textContent = res.correct; $("rW").textContent = res.wrong; $("rS").textContent = res.skipped;
+  $("rDup").classList.toggle("hidden", !(dup || res.duplicate));
+  $("rSections").innerHTML = (res.sections || []).map(s => `<div class="secrow"><span>${esc(s.name)}</span><b>${s.score} / ${s.max}</b></div>`).join("");
+}
+
+/* ---------------- review (after the exam is closed) ---------------- */
+async function openReview(day){
+  busy("Loading your answers…");
+  try{
+    const r = await api("review", {...me, day});
+    unbusy();
+    const d = days.find(x => x.day === day);
+    view("vReview");
+    $("vvDay").textContent = "DAY " + day + " · " + r.title.toUpperCase();
+    $("vvScore").textContent = r.result.score; $("vvMax").textContent = r.result.max;
+    $("vvRank").textContent = (d && d.done && d.done.rank) ? `Rank ${d.done.rank} of ${d.done.of}` : "";
+    let html = "", last = null;
+    r.questions.forEach((q,i) => {
+      if (q.section !== last){ last = q.section; if (q.section) html += `<div class="sec-h"><span class="dot"></span><h3>SECTION ${esc(q.section.toUpperCase())}</h3></div>`; }
+      const mine = (r.answers[i] || "-") === "-" ? "" : r.answers[i];
+      const cls = !mine ? "sk" : (mine === q.key ? "ok" : "no");
+      const verdict = !mine ? "Not attempted" : (mine === q.key ? "Correct" : "Wrong");
+      html += `<div class="q rv ${cls}"><div class="no">Q${i+1} · ${verdict}</div><div class="stem">${fmt(q.q)}</div>` + (q.note ? `<div class="note">${esc(q.note)}</div>` : "") +
+        `<div class="opts">` + q.o.map((t,k) => `<div class="opt ${L[k] === q.key ? "right" : (L[k] === mine ? "wrong" : "")}"><span class="l">${L[k]}</span><span>${fmt(t)}</span></div>`).join("") + `</div>` +
+        (q.concept ? `<span class="tag">${esc(q.concept)}</span>` : "") + `</div>`;
+    });
+    $("review").innerHTML = html;
+  }catch(e){ notice("Could not open the review", e.message); }
+}
+
+/* ---------------- boot ---------------- */
+(function boot(){
+  me = lsGet(LS_ID);
+  if (me && me.name && me.batch && me.pin && SCRIPT_URL.indexOf("http") === 0) loadDash();
+  else view("vLogin");
+})();
+</script>
+</body>
+</html>
