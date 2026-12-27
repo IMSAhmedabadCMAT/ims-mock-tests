@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CMAT Clash | Live Leaderboard</title>
+<style>
+  :root{--gold:#f2a900;--line:rgba(255,255,255,.1)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#16407f,#071c3d 60%);color:#fff;min-height:100vh}
+  .hide{display:none!important}
+  header{display:flex;align-items:center;gap:16px;padding:18px 32px;flex-wrap:wrap}
+  .brand{font-weight:900;font-size:40px;letter-spacing:.5px} .brand span{color:var(--gold)}
+  .sub{font-size:16px;opacity:.75}
+  .grow{flex:1}
+  .pill{background:rgba(255,255,255,.12);border-radius:22px;padding:8px 16px;font-size:16px}
+  .pill.live{background:#0f7d40}.pill.closed{background:#a32020}
+  .tools{display:flex;gap:10px;align-items:center;font-size:14px;opacity:.85}
+  .tools select{padding:6px 8px;border-radius:8px;border:0;font:inherit}
+  .tools button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+  body.clean .tools{display:none}
+  .podium{display:flex;justify-content:center;align-items:flex-end;gap:22px;padding:10px 32px 24px}
+  .pod{background:rgba(255,255,255,.08);border-radius:18px;padding:18px 22px;text-align:center;width:280px}
+  .pod .m{font-size:46px} .pod .n{font-size:24px;font-weight:800;margin-top:4px}
+  .pod .c{font-size:15px;opacity:.75} .pod .s{font-size:34px;font-weight:900;color:var(--gold);margin-top:6px}
+  .pod.p1{transform:translateY(-18px);background:rgba(242,169,0,.18);border:2px solid rgba(242,169,0,.6)}
+  table{width:calc(100% - 64px);margin:0 32px 30px;border-collapse:collapse}
+  th{font-size:15px;text-align:left;color:#9db4de;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.2)}
+  td{padding:11px 14px;border-bottom:1px solid var(--line);font-size:22px;font-variant-numeric:tabular-nums}
+  td.r{font-weight:800;width:70px} td.s{font-weight:900;color:var(--gold)}
+  .empty{text-align:center;padding:60px 20px;font-size:24px;opacity:.7}
+  .gate{max-width:420px;margin:18vh auto;background:#fff;color:#17223b;border-radius:14px;padding:26px;text-align:center}
+  .gate h2{margin:0 0 6px;color:#0b2a5b}
+</style>
+</head>
+<body>
+
+<div class="gate hide" id="gate"><h2>CMAT Clash Leaderboard</h2><p id="gateMsg">This link is not complete. Please ask the admin for the leaderboard link.</p></div>
+
+<div id="app" class="hide">
+  <header>
+    <div>
+      <div class="brand">CMAT <span>Clash</span></div>
+      <div class="sub">Live Leaderboard · IMS Ahmedabad & Vadodara</div>
+    </div>
+    <div class="grow"></div>
+    <div class="tools">
+      <select id="fCentre"><option value="">All centres</option></select>
+      <select id="fTop"><option>10</option><option selected>20</option><option>50</option></select>
+      <button id="fs">Full screen</button>
+    </div>
+    <div class="pill" id="status">–</div>
+    <div class="pill" id="upd">–</div>
+  </header>
+  <div class="podium" id="podium"></div>
+  <table id="tbl">
+    <thead><tr><th>#</th><th>Name</th><th>Centre</th><th>Batch</th><th>Rooms done</th><th>Score</th></tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+  <div class="empty hide" id="empty">The leaderboard will appear once students start.</div>
+</div>
+
+<script>
+/* Your Apps Script Web App URL */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHE9MrizHYEmXzcDVFMX57s3O9KfhbO0ANXMsONMH2pfWSo6jf0BC2g42erKHnu5SCyg/exec';
+
+// The view-only key travels in the link after "#" (e.g. leaderboard.html#k=ab12cd34).
+// Text after "#" is never sent to any website, and this page can only READ the ranking.
+const $ = s => document.getElementById(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY = new URLSearchParams(location.hash.slice(1)).get('k') || '';
+let D = null;
+
+async function load() {
+  try {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 45000);
+    const r = await (await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'leaderboard', key: KEY }), signal: c.signal })).json();
+    clearTimeout(t);
+    if (!r.ok) { $('gateMsg').textContent = r.msg || 'This leaderboard link is not valid.'; $('gate').classList.remove('hide'); $('app').classList.add('hide'); return; }
+    D = r; $('gate').classList.add('hide'); $('app').classList.remove('hide'); draw();
+  } catch (e) { /* keep showing the last ranking; try again next time */ }
+}
+function draw() {
+  $('status').textContent = D.status === 'CLOSED' ? 'Final results' : '● LIVE';
+  $('status').className = 'pill ' + (D.status === 'CLOSED' ? 'closed' : 'live');
+  $('upd').textContent = 'Updated ' + new Date(D.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const cs = [...new Set(D.lb.map(x => x.c))], cur = $('fCentre').value;
+  $('fCentre').innerHTML = '<option value="">All centres</option>' + cs.map(c => `<option ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const list = D.lb.filter(x => !cur || x.c === cur).slice(0, +$('fTop').value);
+  $('empty').classList.toggle('hide', list.length > 0);
+  $('tbl').classList.toggle('hide', list.length <= 3);
+  const medal = ['🥇', '🥈', '🥉'], podOrder = [1, 0, 2];
+  $('podium').innerHTML = podOrder.filter(i => list[i]).map(i => { const x = list[i];
+    return `<div class="pod p${i + 1}"><div class="m">${medal[i]}</div><div class="n">${esc(x.n)}</div><div class="c">${esc(x.c)} · ${esc(x.b)}</div><div class="s">${x.s}</div></div>`; }).join('');
+  $('body').innerHTML = list.slice(3).map((x, i) =>
+    `<tr><td class="r">${i + 4}</td><td>${esc(x.n)}</td><td>${esc(x.c)}</td><td>${esc(x.b)}</td><td>${x.d}/${D.rooms}</td><td class="s">${x.s}</td></tr>`).join('');
+}
+$('fCentre').onchange = () => D && draw(); $('fTop').onchange = () => D && draw();
+$('fs').onclick = () => { document.body.classList.add('clean'); document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('clean'); });
+
+window.addEventListener('hashchange', () => location.reload());
+if (!KEY) $('gate').classList.remove('hide');
+else { load(); setInterval(load, 30000 + Math.random() * 5000); }
+</script>
+</body>
+</html>
