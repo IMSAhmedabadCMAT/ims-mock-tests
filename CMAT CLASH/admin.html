@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CMAT Clash | Admin Portal</title>
+<style>
+  :root{--navy:#0b2a5b;--navy2:#16407f;--bg:#f3f5fa;--line:#dfe4ee;--ink:#17223b;--mute:#6b7690;--gold:#f2a900;--green:#12a150;--red:#d93838;--amber:#c98400;--purple:#7b5cd6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .hide{display:none!important}
+  button,input,select{font:inherit}
+  .btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:9px 15px;font-weight:700;cursor:pointer}
+  .btn.green{background:var(--green)} .btn.red{background:var(--red)} .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .btn:disabled{background:#c5cdda;color:#fff;border-color:#c5cdda;cursor:not-allowed}
+  .gate{max-width:420px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+  .gate h2{margin:0 0 4px;color:var(--navy)} .gate p{margin:0 0 16px;color:var(--mute);font-size:14px}
+  .gate input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin-bottom:10px}
+  .msg{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+  header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 22px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:21px;margin-right:10px} .brand span{color:var(--gold)} .brand small{font-weight:600;font-size:13px;opacity:.7;margin-left:6px}
+  .tab{background:transparent;color:#cfdcf5;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+  .tab.on{background:rgba(255,255,255,.16);color:#fff}
+  .grow{flex:1}
+  .pill{border-radius:20px;padding:5px 12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.14)}
+  .pill.LIVE{background:#0f7d40}.pill.WAITING{background:#8a6d00}.pill.CLOSED{background:#a32020}
+  main{max-width:1300px;margin:0 auto;padding:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  .card h3{margin:0 0 4px;color:var(--navy);font-size:17px} .card .hint{margin:0 0 12px;color:var(--mute);font-size:13px;line-height:1.5}
+  .stats{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:16px}
+  @media(max-width:1000px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .stat b{display:block;font-size:26px;color:var(--navy);font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--mute)}
+  .stat.red b{color:var(--red)} .stat.amber b{color:var(--amber)} .stat.purple b{color:var(--purple)}
+  .starts{display:flex;gap:12px;flex-wrap:wrap}
+  .startc{border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:240px}
+  .startc h4{margin:0 0 4px} .startc p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+  .startc .go{font-size:22px;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums}
+  .filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;margin-bottom:10px}
+  .filters select,.filters input[type=text]{padding:7px 9px;border:1px solid var(--line);border-radius:8px}
+  .tblwrap{overflow:auto;max-height:65vh;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  th{position:sticky;top:0;background:#f6f8fc;color:var(--mute);font-size:12px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  td{padding:8px 10px;border-bottom:1px solid #eef1f6}
+  tr.term td{background:#fdeeee}
+  .badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;background:#eef1f7;color:var(--mute)}
+  .badge.READY{background:#ece6fb;color:var(--purple)} .badge.IN_PROGRESS{background:#e4eefc;color:#1d5fbf}
+  .badge.SUBMITTED{background:#e3f7ec;color:#0f7d40} .badge.TERMINATED{background:#fde3e3;color:#b42020}
+  .stale{color:var(--red);font-weight:700} .w2{color:var(--amber);font-weight:700} .w3{color:var(--red);font-weight:800}
+  .set{display:grid;grid-template-columns:220px 1fr 90px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eef1f6}
+  .set:last-child{border-bottom:0}
+  .set label{font-weight:700} .set small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+  .set input,.set select{padding:8px;border:1px solid var(--line);border-radius:8px;width:100%}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer;color:var(--ink)}
+  .seg button.on.WAITING{background:#8a6d00;color:#fff}.seg button.on.LIVE{background:#0f7d40;color:#fff}.seg button.on.CLOSED{background:#a32020;color:#fff}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .row input{flex:1;min-width:260px;padding:9px;border:1px solid var(--line);border-radius:8px}
+  code{background:#f1f4fa;padding:2px 6px;border-radius:5px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+  .soon{opacity:.6}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <h2>CMAT Clash: Admin Portal</h2>
+  <p>Faculty only. Enter the admin key from the Config sheet (<code>ADMIN_KEY</code>).</p>
+  <input id="key" type="password" placeholder="Admin key" autocomplete="current-password">
+  <button class="btn" id="go" style="width:100%">Log in</button>
+  <div class="msg" id="msg"></div>
+</div>
+
+<div id="app" class="hide">
+  <header>
+    <div class="brand">CMAT <span>Clash</span><small>Admin</small></div>
+    <button class="tab on" data-v="live">🔴 Live control</button>
+    <button class="tab" data-v="settings">⚙ Settings</button>
+    <button class="tab" data-v="tools">🔗 Links & tools</button>
+    <div class="grow"></div>
+    <span class="pill" id="status">–</span>
+    <span class="pill" id="upd">–</span>
+    <button class="btn ghost" id="refresh">Refresh</button>
+    <button class="btn ghost" id="logout">Log out</button>
+  </header>
+
+  <main>
+    <!-- LIVE -->
+    <section id="v-live">
+      <div class="stats">
+        <div class="stat"><b id="sAll">0</b><span>Students on roster</span></div>
+        <div class="stat purple"><b id="sWait">0</b><span>Logged in, waiting</span></div>
+        <div class="stat"><b id="sProg">0</b><span>In progress</span></div>
+        <div class="stat"><b id="sSub">0</b><span>Finished</span></div>
+        <div class="stat red"><b id="sTerm">0</b><span>Terminated</span></div>
+        <div class="stat amber"><b id="sStale">0</b><span>Not saved for 90 s</span></div>
+        <div class="stat"><b id="sNot">0</b><span>Not logged in</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Start control</h3>
+        <p class="hint">Students log in and wait. Press <b>Start</b> for a centre: every waiting screen counts down 60 s and starts at the same second. Students who log in later start straight away with their own full time.</p>
+        <div class="starts" id="starts"></div>
+      </div>
+
+      <div class="card">
+        <h3>Students</h3>
+        <p class="hint">Red rows = terminated (5th warning). Check with the invigilator, then press <b>Re-enable</b>: warnings go back to 0 and the student continues in the same room. The clock does not pause.</p>
+        <div class="filters">
+          <label>Status <select id="mSt">
+            <option value="">All</option><option value="TERMINATED">Terminated</option><option value="STALE">Not saving (network)</option>
+            <option value="READY">Waiting for start</option><option value="IN_PROGRESS">In progress</option>
+            <option value="SUBMITTED">Finished</option><option value="NOT_STARTED">Not logged in</option></select></label>
+          <label>Centre <select id="mCentre"><option value="">All</option></select></label>
+          <label><input type="checkbox" id="mHideLT" checked> Hide LOADTEST students</label>
+          <input type="text" id="mFind" placeholder="Search name / ID">
+          <span class="hint" id="mCount" style="margin:0"></span>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Name</th><th>ID</th><th>Centre</th><th>Batch</th><th>Status</th><th>In room</th><th>Rooms done</th><th>Last save</th><th>Warnings</th><th>Attempted</th><th>Score</th><th></th></tr></thead>
+            <tbody id="monBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="v-settings" class="hide">
+      <div class="card">
+        <h3>Event status</h3>
+        <p class="hint"><b>WAITING</b> = login closed · <b>LIVE</b> = login open (students wait for your Start) · <b>CLOSED</b> = everyone is finished at their next save.</p>
+        <div class="seg" id="statusSeg">
+          <button data-s="WAITING" class="WAITING">WAITING</button>
+          <button data-s="LIVE" class="LIVE">LIVE</button>
+          <button data-s="CLOSED" class="CLOSED">CLOSED</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Settings</h3>
+        <p class="hint">Changes reach every student within 20 seconds. <b>Don't change time settings while students are writing.</b></p>
+        <div id="sets"></div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="v-tools" class="hide">
+      <div class="grid2">
+        <div class="card">
+          <h3>📺 Classroom leaderboard link</h3>
+          <p class="hint">Open this link on the classroom screens. It is <b>view-only</b>: it shows the ranking and nothing else, and cannot change anything. Don't share it with students. If it leaks, make a new key: old links stop working.</p>
+          <label class="hint" style="margin:0 0 4px;display:block">Where leaderboard.html is hosted (your GitHub Pages address)</label>
+          <div class="row"><input id="lbBase" placeholder="https://yourname.github.io/cmat-clash/leaderboard.html"></div>
+          <p class="hint" style="margin:10px 0 4px">Leaderboard link:</p>
+          <div class="row"><input id="lbLink" readonly><button class="btn" id="copyLb">Copy</button><button class="btn ghost" id="openLb">Open</button></div>
+          <div class="row" style="margin-top:12px"><button class="btn ghost" id="newKey">Make a new leaderboard key</button></div>
+        </div>
+        <div class="card">
+          <h3>🛠 Tools</h3>
+          <p class="hint">Same as the <b>CMAT Clash</b> menu in the Sheet.</p>
+          <div class="row" style="margin-bottom:10px"><button class="btn" data-tool="refreshCache">Reload questions / roster from Sheet</button></div>
+          <p class="hint">Use after you edit the Questions, Rooms or Roster tabs.</p>
+          <div class="row" style="margin-bottom:10px"><button class="btn" data-tool="flush">Save everything to Sheet now</button></div>
+          <p class="hint">The Sheet updates every minute anyway. Use this at the end of the event.</p>
+          <div class="row"><input id="resetTxt" placeholder="Type RESET to enable"><button class="btn red" id="resetBtn" disabled>Reset all responses</button></div>
+          <p class="hint" style="margin-top:6px">Deletes <b>all</b> answers and start times. Only for testing, never during the event.</p>
+        </div>
+      </div>
+      <div class="card soon">
+        <h3>📝 Questions (coming next)</h3>
+        <p class="hint">Uploading and checking question papers from here will be added in the next step. For now, papers go into the <b>Questions</b> tab of the Sheet.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* Your Apps Script Web App URL */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHE9MrizHYEmXzcDVFMX57s3O9KfhbO0ANXMsONMH2pfWSo6jf0BC2g42erKHnu5SCyg/exec';
+
+const $ = s => document.getElementById(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let KEY = '', D = null, offset = 0, view = 'live', timers = [];
+
+const SETTINGS = [
+  ['EVENT_NAME', 'Event name', 'Shown on the student page', 'text'],
+  ['DURATION_MIN', 'Duration (minutes)', 'Total time per student', 'number'],
+  ['TIME_SCALE', 'Time scale', '0.05 for testing (4 h → 12 min). 1 on the event day.', 'number'],
+  ['SYNC_SEC', 'Auto-save every (seconds)', '30 recommended', 'number'],
+  ['MAX_WARNINGS', 'Warnings allowed', 'The next one stops the student', 'number'],
+  ['MARK_CORRECT', 'Marks per correct answer', '', 'number'],
+  ['MARK_WRONG', 'Marks cut per wrong answer', '', 'number'],
+  ['SHOW_SCORE', 'Show student their score at the end', '', 'yesno']
+];
+
+async function api(body) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 45000);
+  try {
+    const r = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(Object.assign({ key: KEY }, body)), signal: c.signal });
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function refresh(first) {
+  try {
+    const r = await api({ action: 'admin' });
+    if (!r.ok) { if (first) $('msg').textContent = r.msg || 'Could not log in.'; else if (r.auth) logout(); return false; }
+    D = r; offset = r.serverNow - Date.now(); draw();
+    return true;
+  } catch (e) { if (first) $('msg').textContent = 'Could not reach the server.'; return false; }
+}
+function toast(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+const nowS = () => Date.now() + offset;
+function ago(ms) { if (!ms) return '–'; const s = Math.max(0, Math.round((nowS() - ms) / 1000)); return s < 60 ? s + ' s ago' : Math.floor(s / 60) + ' min ago'; }
+function isStale(x) { return x.st === 'IN_PROGRESS' && x.ls && nowS() - x.ls > 90000; }
+function roomName(id) { const r = D.snap.rooms.find(x => x.id === id); return r ? r.name : id; }
+const hideLT = x => $('mHideLT').checked && x.b === 'LOADTEST';
+
+/* ---------- draw ---------- */
+function draw() {
+  $('status').textContent = D.event + ' · ' + D.status; $('status').className = 'pill ' + D.status;
+  $('upd').textContent = 'Updated ' + new Date(D.snap.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  if (view === 'live') drawLive();
+  if (view === 'settings') drawSettings();
+  if (view === 'tools') drawTools();
+}
+function drawLive() {
+  const mon = D.snap.mon.filter(x => !hideLT(x)), n = D.snap.rooms.length;
+  const cnt = st => mon.filter(x => x.st === st).length;
+  $('sAll').textContent = mon.length; $('sWait').textContent = cnt('READY'); $('sProg').textContent = cnt('IN_PROGRESS');
+  $('sSub').textContent = cnt('SUBMITTED'); $('sTerm').textContent = cnt('TERMINATED'); $('sStale').textContent = mon.filter(isStale).length;
+  $('sNot').textContent = cnt('NOT_STARTED');
+
+  // start control
+  $('starts').innerHTML = Object.keys(D.starts).filter(c => !($('mHideLT').checked && c === 'Load Test')).map(c => {
+    const at = D.starts[c], mine = D.snap.mon.filter(x => x.c === c);
+    const wait = mine.filter(x => x.st === 'READY').length, inn = mine.filter(x => x.st !== 'NOT_STARTED').length;
+    let state, btn = '';
+    if (!at) { state = 'Not started'; btn = `<button class="btn green" data-start="${esc(c)}">Start ${esc(c)} in 60 s</button>`; }
+    else if (at > nowS()) state = `Starts in <span class="go">${Math.ceil((at - nowS()) / 1000)} s</span>`;
+    else state = '✓ Started at ' + new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    return `<div class="startc"><h4>${esc(c)}</h4><p>${inn}/${mine.length} logged in · ${wait} waiting</p><p>${state}</p>${btn}</div>`;
+  }).join('') || '<p class="hint">No centres in the roster.</p>';
+  document.querySelectorAll('[data-start]').forEach(b => b.onclick = () => startCentre(b.dataset.start, b));
+
+  // students
+  const mc = [...new Set(mon.map(x => x.c))], mcur = $('mCentre').value;
+  $('mCentre').innerHTML = '<option value="">All</option>' + mc.map(c => `<option ${c === mcur ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const f = $('mSt').value, q = $('mFind').value.trim().toLowerCase();
+  const order = { TERMINATED: 0, IN_PROGRESS: 1, READY: 2, SUBMITTED: 3, NOT_STARTED: 4 }, mw = D.snap.maxWarnings;
+  const rows = mon.filter(x => (!mcur || x.c === mcur) && (!f || (f === 'STALE' ? isStale(x) : x.st === f)) &&
+      (!q || String(x.n).toLowerCase().includes(q) || String(x.id).toLowerCase().includes(q)))
+    .sort((a, b) => (order[a.st] - order[b.st]) || (isStale(b) - isStale(a)) || String(a.n).localeCompare(String(b.n)));
+  $('mCount').textContent = rows.length + ' shown';
+  $('monBody').innerHTML = rows.map(x => {
+    const started = x.st !== 'NOT_STARTED' && x.st !== 'READY';
+    const w = x.w == null ? '–' : `<span class="${x.w > mw ? 'w3' : x.w >= mw - 1 && x.w > 0 ? 'w2' : ''}">${Math.min(x.w, mw + 1)}/${mw}</span>`;
+    const canRe = x.st === 'TERMINATED' && (!x.end || x.end > nowS());
+    return `<tr class="${x.st === 'TERMINATED' ? 'term' : ''}">
+      <td>${esc(x.n)}</td><td>${esc(x.id)}</td><td>${esc(x.c)}</td><td>${esc(x.b)}</td>
+      <td><span class="badge ${x.st}">${{ READY: 'WAITING', NOT_STARTED: 'NOT LOGGED IN', IN_PROGRESS: 'IN PROGRESS' }[x.st] || x.st}</span></td>
+      <td>${x.cur ? esc(roomName(x.cur)) : '–'}</td><td>${started ? x.d + '/' + D.snap.rooms.length : '–'}</td>
+      <td>${started ? (isStale(x) ? `<span class="stale">${ago(x.ls)}</span>` : ago(x.ls)) : '–'}</td>
+      <td>${started ? w : '–'}</td><td>${started ? x.a : '–'}</td><td>${started ? x.s : '–'}</td>
+      <td>${canRe ? `<button class="btn green" data-re="${esc(x.id)}" data-n="${esc(x.n)}">Re-enable</button>` : ''}</td></tr>`;
+  }).join('') || '<tr><td colspan="12" style="color:var(--mute)">No students match.</td></tr>';
+  document.querySelectorAll('[data-re]').forEach(b => b.onclick = () => reenable(b.dataset.re, b.dataset.n, b));
+}
+function drawSettings() {
+  document.querySelectorAll('#statusSeg button').forEach(b => b.classList.toggle('on', b.dataset.s === D.status));
+  if ($('sets').dataset.ready) return;   // don't overwrite what you are typing
+  $('sets').dataset.ready = 1;
+  $('sets').innerHTML = SETTINGS.map(([k, label, help, type]) => {
+    const v = D.settings[k];
+    const input = type === 'yesno'
+      ? `<select id="set_${k}"><option ${v === 'YES' ? 'selected' : ''}>YES</option><option ${v === 'NO' ? 'selected' : ''}>NO</option></select>`
+      : `<input id="set_${k}" type="${type}" step="any" value="${esc(v)}">`;
+    return `<div class="set"><label>${label}<small>${help}</small></label>${input}<button class="btn" data-save="${k}">Save</button></div>`;
+  }).join('');
+  document.querySelectorAll('[data-save]').forEach(b => b.onclick = () => saveSetting(b.dataset.save, $('set_' + b.dataset.save).value, b));
+}
+function drawTools() {
+  const base = $('lbBase').value.trim();
+  $('lbLink').value = base ? base.replace(/#.*$/, '') + '#k=' + D.boardKey : '(type where leaderboard.html is hosted, above)';
+}
+
+/* ---------- actions ---------- */
+async function startCentre(c, btn) {
+  if (!confirm(`Start ${c} now?\nEvery waiting student's screen will count down 60 seconds and then start together.`)) return;
+  btn.disabled = true; btn.textContent = '…';
+  try { const r = await api({ action: 'start', centre: c, delaySec: 60 }); toast(r.msg || (r.ok ? 'Started' : 'Failed')); } catch (e) { toast('Could not reach the server.'); }
+  refresh(false);
+}
+async function reenable(id, name, btn) {
+  if (!confirm(`Re-enable ${name} (${id})?\nWarnings go back to 0 and the student continues from where they stopped.`)) return;
+  btn.disabled = true; btn.textContent = '…';
+  try { const r = await api({ action: 'reenable', id }); toast(r.msg || (r.ok ? 'Done' : 'Failed')); } catch (e) { toast('Could not reach the server.'); }
+  refresh(false);
+}
+async function saveSetting(name, value, btn) {
+  if ((name === 'TIME_SCALE' || name === 'DURATION_MIN') && !confirm(`Change ${name} to ${value}?\nDo this only when no student is writing.`)) return;
+  btn.disabled = true;
+  try { const r = await api({ action: 'setConfig', name, value }); toast(r.msg || (r.ok ? 'Saved' : 'Failed')); } catch (e) { toast('Could not reach the server.'); }
+  btn.disabled = false; $('sets').dataset.ready = ''; refresh(false);
+}
+document.querySelectorAll('#statusSeg button').forEach(b => b.onclick = async () => {
+  const s = b.dataset.s;
+  if (s === D.status) return;
+  const warn = { WAITING: 'Login will close for students who have not logged in yet.', LIVE: 'Students can log in and wait for your Start.', CLOSED: 'EVERY student will be finished at their next save. This ends the event.' }[s];
+  if (!confirm(`Set status to ${s}?\n${warn}`)) return;
+  try { const r = await api({ action: 'setConfig', name: 'STATUS', value: s }); toast(r.msg || (r.ok ? 'Saved' : 'Failed')); } catch (e) { toast('Could not reach the server.'); }
+  refresh(false);
+});
+document.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => runTool(b.dataset.tool, b));
+async function runTool(tool, btn, extra) {
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'Working…';
+  try { const r = await api(Object.assign({ action: 'tool', tool }, extra || {})); toast(r.msg || (r.ok ? 'Done' : 'Failed')); }
+  catch (e) { toast('Could not reach the server.'); }
+  btn.disabled = false; btn.textContent = old; refresh(false);
+}
+$('resetTxt').oninput = () => { $('resetBtn').disabled = $('resetTxt').value.trim() !== 'RESET'; };
+$('resetBtn').onclick = () => {
+  if (!confirm('Delete ALL responses and start times?\nThis cannot be undone.')) return;
+  runTool('reset', $('resetBtn'), { confirm: 'RESET' }).then(() => { $('resetTxt').value = ''; $('resetBtn').disabled = true; });
+};
+$('newKey').onclick = () => { if (confirm('Make a new leaderboard key?\nAll old leaderboard links stop working. You will need to open the new link on the classroom screens.')) runTool('newBoardKey', $('newKey')); };
+$('lbBase').oninput = () => { try { localStorage.setItem('cc_lb_base', $('lbBase').value.trim()); } catch (e) {} drawTools(); };
+$('copyLb').onclick = () => { if (!$('lbBase').value.trim()) return toast('First type where leaderboard.html is hosted.'); navigator.clipboard.writeText($('lbLink').value).then(() => toast('Link copied')); };
+$('openLb').onclick = () => { if ($('lbBase').value.trim()) window.open($('lbLink').value, '_blank'); };
+
+/* ---------- tabs, login ---------- */
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  view = t.dataset.v;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+  ['live', 'settings', 'tools'].forEach(v => $('v-' + v).classList.toggle('hide', v !== view));
+  if (view === 'settings') $('sets').dataset.ready = '';
+  if (D) draw();
+});
+['mSt', 'mCentre', 'mHideLT'].forEach(i => $(i).onchange = () => D && drawLive());
+$('mFind').oninput = () => D && drawLive();
+$('refresh').onclick = () => refresh(false);
+$('logout').onclick = logout;
+function logout() {
+  try { sessionStorage.removeItem('cc_admin'); } catch (e) {}
+  timers.forEach(clearInterval); timers = []; KEY = ''; D = null;
+  $('app').classList.add('hide'); $('gate').classList.remove('hide'); $('key').value = '';
+}
+async function login(k) {
+  KEY = k; $('go').disabled = true; $('msg').textContent = '';
+  const ok = await refresh(true);
+  $('go').disabled = false;
+  if (!ok) return;
+  try { sessionStorage.setItem('cc_admin', KEY); } catch (e) {}
+  $('gate').classList.add('hide'); $('app').classList.remove('hide');
+  timers.push(setInterval(() => refresh(false), 20000));
+  timers.push(setInterval(() => D && view === 'live' && drawLive(), 1000)); // countdowns and "x s ago"
+}
+$('go').onclick = () => { const k = $('key').value.trim(); if (!k) { $('msg').textContent = 'Enter the admin key.'; return; } login(k); };
+$('key').onkeydown = e => { if (e.key === 'Enter') $('go').click(); };
+try { $('lbBase').value = localStorage.getItem('cc_lb_base') || ''; } catch (e) {}
+try { const s = sessionStorage.getItem('cc_admin'); if (s) login(s); } catch (e) {}
+</script>
+</body>
+</html>
