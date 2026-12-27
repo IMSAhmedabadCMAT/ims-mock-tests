@@ -11,34 +11,28 @@
     --purple:#7b3fe4; --orange:#f07c1b;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);user-select:none;-webkit-user-select:none}
+  input,select{user-select:text;-webkit-user-select:text}
   button{font:inherit;cursor:pointer}
   .hide{display:none!important}
+  .grow{flex:1}
 
-  /* top bar */
-  header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;position:sticky;top:0;z-index:5}
+  header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 20px;position:sticky;top:0;z-index:5}
   .brand{font-weight:800;font-size:20px;letter-spacing:.5px}
   .brand span{color:var(--gold)}
   .who{font-size:13px;opacity:.85}
-  .grow{flex:1}
   .clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:8px}
   .clock.low{background:var(--red)}
-  .save{font-size:12px;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.12)}
-  .save.ok{background:#0f7d40}.save.saving{background:#8a6d00}.save.off{background:#a32020}
-
-  /* ticker */
-  .ticker{background:#071c3d;color:#cfe0ff;overflow:hidden;white-space:nowrap;font-size:13px;padding:6px 0}
-  .ticker .track{display:inline-block;padding-left:100%;animation:tick 40s linear infinite}
-  .ticker b{color:#fff}.ticker .up{color:#4ade80}.ticker .dn{color:#fca5a5}
-  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+  .pill{font-size:12px;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.12)}
+  .pill.ok{background:#0f7d40}.pill.saving{background:#8a6d00}.pill.off{background:#a32020}
+  .pill.warn{background:#a32020}
+  .netbar{background:#fde8e8;color:#8a1c1c;text-align:center;padding:8px;font-size:14px;font-weight:600}
 
   main{max-width:1150px;margin:0 auto;padding:22px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-
-  /* login */
-  .login{max-width:440px;margin:40px auto}
-  .login h1{margin:0 0 4px;font-size:28px;color:var(--navy)}
-  .login p{margin:0 0 18px;color:var(--mute)}
+  .narrow{max-width:460px;margin:40px auto}
+  h1.t{margin:0 0 4px;font-size:26px;color:var(--navy)}
+  .sub{margin:0 0 16px;color:var(--mute)}
   label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
   select,input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
   .btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700}
@@ -46,38 +40,40 @@
   .btn:disabled,.btn.green:disabled,.btn.ghost:disabled{background:#c5cdda;color:#fff;border-color:#c5cdda;cursor:not-allowed}
   .btn.full{width:100%;margin-top:18px}
   .msg{margin-top:12px;font-size:14px;color:var(--red);min-height:18px}
-  .demo-note{background:#fff7e0;border:1px solid #f2d27a;color:#6b5200;padding:10px 12px;border-radius:9px;font-size:13px;margin-bottom:14px}
+  .rules{margin:0;padding-left:20px;line-height:1.7;font-size:15px}
+  .rules b{color:var(--navy)}
+  .countdown{margin-top:18px;background:#eef3ff;border-radius:12px;padding:14px;text-align:center;color:var(--navy2);font-weight:600}
+  .countdown b{display:block;font-size:40px;color:var(--navy);font-variant-numeric:tabular-nums;margin-top:4px}
 
   /* lobby */
   .lobby-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
   .lobby-head h2{margin:0;color:var(--navy)}
   .lobby-head p{margin:4px 0 0;color:var(--mute);font-size:14px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:13px;color:var(--mute)}
+  .stat b{display:block;font-size:18px;color:var(--navy);font-variant-numeric:tabular-nums}
   .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media(max-width:860px){.rooms{grid-template-columns:1fr 1fr}}
   .room{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;transition:.15s}
-  .room:hover{border-color:var(--navy2);box-shadow:0 4px 14px rgba(11,42,91,.12);transform:translateY(-2px)}
+  .room:hover:not(:disabled){border-color:var(--navy2);box-shadow:0 4px 14px rgba(11,42,91,.12);transform:translateY(-2px)}
+  .room:disabled{cursor:not-allowed;background:#f6f8fb;opacity:.75}
   .room .top{display:flex;justify-content:space-between;align-items:center}
   .room .ic{font-size:30px}
   .room h3{margin:8px 0 2px;font-size:19px;color:var(--navy)}
-  .room .sub{font-size:13px;color:var(--mute)}
-  .bar{height:8px;background:#e8ecf4;border-radius:5px;margin:12px 0 6px;overflow:hidden}
-  .bar i{display:block;height:100%;background:var(--orange);border-radius:5px}
-  .bar i.done{background:var(--green)}
-  .chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px;background:#fff1e3;color:#a0500a}
+  .room .s2{font-size:13px;color:var(--mute)}
+  .chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px;background:#eef3ff;color:var(--navy2)}
   .chip.done{background:#e3f7ec;color:#0f7d40}
-  .row2{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-  .submit-bar{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
-  /* room view */
-  .rv{display:grid;grid-template-columns:1fr 250px;gap:16px}
+  /* room */
+  .rv{display:grid;grid-template-columns:1fr 260px;gap:16px}
   @media(max-width:860px){.rv{grid-template-columns:1fr}}
   .rv-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
   .rv-head h2{margin:0;color:var(--navy);font-size:22px}
   .mintime{font-size:13px;padding:5px 10px;border-radius:20px;background:#fff1e3;color:#a0500a;font-weight:700}
   .mintime.done{background:#e3f7ec;color:#0f7d40}
-  .passage{background:#f6f8fc;border-left:4px solid var(--navy2);padding:12px 14px;border-radius:8px;margin-bottom:14px;font-size:15px;line-height:1.5}
+  .passage{background:#f6f8fc;border-left:4px solid var(--navy2);padding:12px 14px;border-radius:8px;margin-bottom:14px;font-size:15px;line-height:1.5;white-space:pre-wrap}
   .qno{font-size:13px;color:var(--mute);font-weight:700;margin-bottom:6px}
-  .qtext{font-size:18px;line-height:1.5;margin-bottom:16px}
+  .qtext{font-size:18px;line-height:1.5;margin-bottom:16px;white-space:pre-wrap}
   .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:16px}
   .opt:hover{border-color:var(--navy2)}
   .opt b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:#eef1f7;color:var(--navy)}
@@ -92,21 +88,26 @@
   .pal button.cur{outline:3px solid var(--gold)}
   .legend{font-size:12px;color:var(--mute);line-height:1.9}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .side-submit{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+  .side-submit .btn{width:100%}
+  .side-submit p{font-size:12px;color:var(--mute);margin:8px 0 0}
 
-  /* overlay */
-  .ov{position:fixed;inset:0;background:rgba(10,20,40,.55);display:grid;place-items:center;z-index:20}
-  .ov .card{max-width:440px;width:92%;text-align:center}
-  .ov h3{margin:0 0 8px;color:var(--navy)}
-  .ov .btns{display:flex;gap:10px;justify-content:center;margin-top:16px}
+  /* overlays */
+  .ov{position:fixed;inset:0;background:rgba(10,20,40,.6);display:grid;place-items:center;z-index:20}
+  .ov .card{max-width:460px;width:92%;text-align:center}
+  .ov h3{margin:0 0 8px;color:var(--navy);font-size:21px}
+  .ov p{line-height:1.5}
+  .ov .btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .ov.danger .card{border:3px solid var(--red)}
+  .ov.danger h3{color:var(--red)}
+  .warnbig{font-size:44px;font-weight:800;color:var(--red);margin:4px 0}
 
-  /* done */
   .done{max-width:620px;margin:30px auto;text-align:center}
   .done h1{color:var(--green);margin:0 0 6px}
   .big{font-size:46px;font-weight:800;color:var(--navy);margin:10px 0}
   table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
   th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
   th{background:#f6f8fc;color:var(--mute);font-size:13px}
-
 </style>
 </head>
 <body>
@@ -115,50 +116,65 @@
   <div class="brand">CMAT <span>Clash</span></div>
   <div class="who" id="who"></div>
   <div class="grow"></div>
-  <div class="save hide" id="save">Saved</div>
+  <div class="pill warn hide" id="warnPill"></div>
+  <div class="pill hide" id="save">Saved</div>
   <div class="clock hide" id="clock">--:--:--</div>
 </header>
-<div class="ticker hide" id="ticker"><div class="track" id="tickerTrack"></div></div>
+<div class="netbar hide" id="netbar">Network problem. Your answers are safe on this computer. Keep working; we will keep trying to save.</div>
 
 <main>
+  <!-- LOADING -->
+  <section id="scrLoading" class="card narrow" style="text-align:center">
+    <h1 class="t" style="font-size:22px">Loading CMAT Clash…</h1>
+    <p class="sub" id="loadingMsg">Getting the rooms ready.</p>
+  </section>
+
   <!-- LOGIN -->
-  <section id="scrLogin" class="login card hide">
-    <h1>Welcome to CMAT Clash</h1>
-    <p>Six rooms. Four hours. Find your strongest section.</p>
-    <div class="demo-note hide" id="demoNote">Offline demo mode: nothing is sent to a server. Pick any name; the code is <b>1234</b>. Time is sped up (4 hours → 12 minutes). To start over, open the page with <b>?reset</b> at the end of the address.</div>
+  <section id="scrLogin" class="card narrow hide">
+    <h1 class="t">Welcome to CMAT Clash</h1>
+    <p class="sub">Six rooms. Four hours. Find your strongest section.</p>
     <label>Centre</label><select id="selCentre"></select>
     <label>Batch</label><select id="selBatch"></select>
     <label>Name</label><select id="selName"></select>
     <div id="codeWrap"><label>Code</label><input id="inpCode" inputmode="numeric" maxlength="8" placeholder="Code given by your faculty"></div>
-    <button class="btn full" id="btnLogin">Enter CMAT Clash</button>
+    <button class="btn full" id="btnLogin">Log in</button>
     <div class="msg" id="loginMsg"></div>
   </section>
 
-  <!-- LOADING -->
-  <section id="scrLoading" class="card login" style="text-align:center">
-    <h1 style="font-size:22px">Loading CMAT Clash…</h1>
-    <p id="loadingMsg">Getting the rooms ready.</p>
+  <!-- START / RESUME GATE (needs a click for full screen) -->
+  <section id="scrGate" class="card narrow hide" style="max-width:620px">
+    <h1 class="t" id="gateTitle">Before you start</h1>
+    <ul class="rules" id="gateRules">
+      <li>Pick <b>one room at a time</b>. Rooms can be done in <b>any order</b>.</li>
+      <li>Stay in a room for at least its <b>minimum time</b>, then press <b>Submit room</b>. A submitted room is <b>locked</b>; you cannot go back.</li>
+      <li>If time is running short, the minimum time is dropped automatically.</li>
+      <li>The exam runs in <b>full screen</b>. Leaving full screen, switching tabs or opening another window gives a <b>warning</b>.</li>
+      <li id="ruleWarn"></li>
+      <li>Your answers save automatically. If the internet drops, keep working; nothing is lost.</li>
+    </ul>
+    <div class="countdown hide" id="gateWait"><div id="gateWaitTitle">Logged in ✓. Waiting for the start signal…</div><b id="gateCount"></b></div>
+    <button class="btn green full" id="btnGate">Start in full screen</button>
   </section>
 
-  <!-- LOBBY -->
+  <!-- LOBBY: choose next room -->
   <section id="scrLobby" class="hide">
     <div class="lobby-head">
       <div>
-        <h2>Choose your room</h2>
-        <p>Go in any order and switch any time. Spend at least the minimum time in every room before you submit.</p>
+        <h2 id="lobbyTitle">Choose your first room</h2>
+        <p>Once you enter a room, you stay until its minimum time is over. After you submit it, it is locked.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stLeft">--</b>Time left</div>
+        <div class="stat"><b id="stNeed">--</b>Minimum needed for remaining rooms</div>
+        <div class="stat"><b id="stDone">0/6</b>Rooms submitted</div>
       </div>
     </div>
     <div class="rooms" id="rooms"></div>
-    <div class="submit-bar card">
-      <div id="submitInfo" style="font-size:14px;color:var(--mute)"></div>
-      <button class="btn green" id="btnSubmit" disabled>Submit CMAT Clash</button>
-    </div>
   </section>
 
   <!-- ROOM -->
   <section id="scrRoom" class="hide">
     <div class="rv-head">
-      <button class="btn ghost" id="btnBack">← All rooms</button>
       <h2 id="rvTitle"></h2>
       <span class="mintime" id="rvMin"></span>
     </div>
@@ -185,50 +201,50 @@
           <div><i style="background:#fff;border:1px solid var(--orange)"></i>Seen, not answered</div>
           <div><i style="background:#eef1f7"></i>Not seen</div>
         </div>
+        <div class="side-submit">
+          <button class="btn green" id="btnSubmitRoom" disabled>Submit room</button>
+          <p id="submitHint"></p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- DONE -->
   <section id="scrDone" class="done card hide">
-    <h1>Submitted ✓</h1>
-    <p id="doneMsg">Your CMAT Clash responses are saved.</p>
+    <h1>CMAT Clash complete ✓</h1>
+    <p id="doneMsg" class="sub">Your responses are saved. Thank you for playing.</p>
     <div class="big hide" id="doneScore"></div>
     <table id="doneTable"></table>
   </section>
 
-  <!-- WAITING / MESSAGE -->
-  <section id="scrMsg" class="card login hide" style="text-align:center">
-    <h1 style="font-size:22px" id="msgTitle"></h1>
-    <p id="msgText"></p>
+  <!-- MESSAGE -->
+  <section id="scrMsg" class="card narrow hide" style="text-align:center">
+    <h1 class="t" style="font-size:22px" id="msgTitle"></h1>
+    <p class="sub" id="msgText"></p>
   </section>
-
 </main>
 
-<div class="ov hide" id="overlay"><div class="card"><h3 id="ovTitle"></h3><p id="ovText"></p><div class="btns" id="ovBtns"></div></div></div>
+<div class="ov hide" id="overlay"><div class="card"><h3 id="ovTitle"></h3><div id="ovBody"></div><div class="btns" id="ovBtns"></div></div></div>
 
 <script>
 /* =====================================================
-   Paste your Apps Script Web App URL here.
-   Leave it empty ('') to run the offline demo.
+   Your Apps Script Web App URL
    ===================================================== */
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHE9MrizHYEmXzcDVFMX57s3O9KfhbO0ANXMsONMH2pfWSo6jf0BC2g42erKHnu5SCyg/exec';
 
-const DEMO = !SCRIPT_URL;
-// Demo only: open index.html?reset to clear the demo and start again
-if (DEMO && new URLSearchParams(location.search).has('reset')) {
-  Object.keys(localStorage).filter(k => k.startsWith('cmatclash_')).forEach(k => localStorage.removeItem(k));
-}
 const $ = s => document.getElementById(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const LETTERS = 'ABCDE';
-let B = null;      // bundle: event, rooms, roster
-let S = null;      // student state
-let syncTimer = null, syncing = false, ticking = null, submitting = false;
+let ROSTER = [];         // [centre, batch, name, id, hasCode]
+let B = null;            // event + rooms (from login)
+let S = null;            // student state
+let monitoring = false;  // warnings active?
+let ignoreUntil = 0, lastViol = 0;
+let syncTimer = null, syncBusy = false, ticker = null, finishing = false, started = false;
 
 /* ---------- network ---------- */
 async function withRetry(fn, tries) {
-  let delay = 1500;
+  let delay = 2000;
   for (let i = 0; ; i++) {
     try {
       const r = await fn();
@@ -237,84 +253,105 @@ async function withRetry(fn, tries) {
     } catch (e) {
       if (tries && i >= tries - 1) throw e;
       await sleep(delay + Math.random() * delay);
-      delay = Math.min(delay * 2, 20000);
+      delay = Math.min(delay * 2, 15000);
     }
   }
 }
-async function apiGet(action) {
-  if (DEMO) return Mock.get(action);
-  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 30000);
-  try { const r = await fetch(SCRIPT_URL + '?action=' + action, { signal: ctrl.signal }); return await r.json(); }
+async function fetchJSON(url, opts) {
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 45000);
+  try { const r = await fetch(url, Object.assign({ signal: ctrl.signal }, opts)); return await r.json(); }
   finally { clearTimeout(t); }
 }
-async function apiPost(body) {
-  if (DEMO) return Mock.post(body);
-  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 30000);
-  try {
-    // plain-text body = no CORS pre-flight, works with Apps Script
-    const r = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(body), signal: ctrl.signal });
-    return await r.json();
-  } finally { clearTimeout(t); }
+// plain-text POST = no CORS pre-flight; works with Apps Script
+const post = body => fetchJSON(SCRIPT_URL, { method: 'POST', body: JSON.stringify(body) });
+
+// Every server call goes through ONE queue, so a student's requests never overlap.
+let Q = Promise.resolve();
+function call(action, extra, tries) {
+  const job = Q.then(() => withRetry(() => post(Object.assign({ action, id: S.student.id, token: S.token }, extra)), tries));
+  Q = job.then(okNet, failNet);
+  return job;
 }
+function okNet() { $('netbar').classList.add('hide'); }
+function failNet() { if (S && S.st === 'IN_PROGRESS') { $('netbar').classList.remove('hide'); setSave('off', 'Not saved'); } }
 
 /* ---------- helpers ---------- */
 function show(id) {
-  ['scrLogin','scrLoading','scrLobby','scrRoom','scrDone','scrMsg'].forEach(x => $(x).classList.toggle('hide', x !== id));
+  ['scrLoading','scrLogin','scrGate','scrLobby','scrRoom','scrDone','scrMsg'].forEach(x => $(x).classList.toggle('hide', x !== id));
   window.scrollTo(0, 0);
 }
 function fmt(sec) {
-  sec = Math.max(0, Math.floor(sec));
+  sec = Math.max(0, Math.ceil(sec));
   const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
   return (h ? h + ':' : '') + String(m).padStart(h ? 2 : 1, '0') + ':' + String(s).padStart(2, '0');
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function room(id) { return B.rooms.find(r => r.id === id); }
-function serverNow() { return Date.now() + (S ? S.offset : 0); }
-function timeLeft() { return (S.startedAt + B.event.durationSec * 1000 - serverNow()) / 1000; }
-function spent(rid) { return S.roomTimes[rid] || 0; }
-function minMet(r) { return spent(r.id) >= r.minSec; }
-function allMinsMet() { return B.rooms.every(minMet); }
-function answeredIn(r) { return r.questions.filter(q => S.answers[q.id]).length; }
+function qs(id) { return S.qs[id] || []; }
+function now() { return Date.now() + (S ? S.offset : 0); }
+function timeLeft() { return (S.sa + B.event.durationSec * 1000 - now()) / 1000; }
+function minLeftInRoom() { return S.cur ? (S.enteredAt + S.effMin - now()) / 1000 : 0; }
+function roomAns(rid) { const o = {}, pre = rid + '-'; for (const q in S.ans) if (q.startsWith(pre)) o[q] = S.ans[q]; return o; }
+function remaining() { return B.rooms.filter(r => !S.done.includes(r.id) && r.id !== S.cur); }
+function needSec() { return remaining().reduce((a, r) => a + r.minSec, 0); }
+function setSave(kind, text) { const el = $('save'); el.className = 'pill ' + kind; el.textContent = text; }
 function lsKey() { return 'cmatclash_' + S.student.id; }
 function saveLocal() {
-  try { localStorage.setItem(lsKey(), JSON.stringify({ startedAt: S.startedAt, answers: S.answers, marked: S.marked, seen: S.seen, roomTimes: S.roomTimes })); } catch (e) {}
-}
-function setSave(kind, text) {
-  const el = $('save'); el.classList.remove('hide', 'ok', 'saving', 'off'); el.classList.add(kind); el.textContent = text;
+  try { localStorage.setItem(lsKey(), JSON.stringify({ la: S.la, cur: S.cur, ans: S.cur ? roomAns(S.cur) : {}, marked: S.marked, seen: S.seen, w: S.w, e: S.e })); } catch (e) {}
 }
 
-/* ---------- start ---------- */
+/* ---------- apply what the server says ---------- */
+function apply(r) {
+  if (!r || r.auth) { if (r && r.auth) { stopAll(); msg('Please log in again', r.msg || 'Your session ended.'); } return false; }
+  if (r.serverNow) S.offset = r.serverNow - Date.now();
+  if (r.startAt) S.startAt = r.startAt;
+  if (r.questions && r.cur) S.qs[r.cur] = r.questions;
+  const wasTerminated = S.st === 'TERMINATED', reenabled = r.e > S.e;
+  // a reply that left the server before our termination reached it: ignore it
+  if (wasTerminated && r.st === 'IN_PROGRESS' && !reenabled) return false;
+  // we started on our own clock; the server just hasn't heard from us yet
+  if (S.st === 'IN_PROGRESS' && r.st === 'READY') { return true; }
+  S.st = r.st; if (r.sa) S.sa = r.sa; S.done = r.done || S.done;
+  S.cur = r.cur; S.enteredAt = r.enteredAt; S.effMin = r.effMin;
+  if (reenabled) { S.e = r.e; S.w = r.w; } else S.w = Math.max(S.w, r.w);
+  updateWarnPill();
+  saveLocal();
+  if (r.final || S.st === 'SUBMITTED') { showDone(r); return false; }
+  if (S.st === 'TERMINATED') { showTerminated(); return false; }
+  if (wasTerminated && reenabled && S.st === 'IN_PROGRESS') { showResumeAfterReenable(); return false; }
+  return true;
+}
+
+/* ---------- page load: roster only (small) ---------- */
 async function init() {
+  await sleep(Math.random() * 3000);   // spread page loads a little
   try {
-    $('loadingMsg').textContent = 'Getting the rooms ready…';
-    const r = await withRetry(() => apiGet('bundle'), 8);
-    B = r.bundle;
+    const r = await withRetry(() => post({ action: 'roster' }), 8);
+    ROSTER = r.roster;
   } catch (e) {
     $('loadingMsg').textContent = 'Could not connect. Please check the internet and refresh the page.';
     return;
   }
-  if (DEMO) $('demoNote').classList.remove('hide');
   fillLogin();
   show('scrLogin');
 }
 
 function fillLogin() {
-  const ros = B.roster.filter(s => s.b !== 'LOADTEST');
-  const centres = [...new Set(ros.map(s => s.c))];
+  const centres = [...new Set(ROSTER.map(s => s[0]))];
   $('selCentre').innerHTML = '<option value="">Select centre</option>' + centres.map(c => `<option>${esc(c)}</option>`).join('');
   const fillBatch = () => {
-    const bs = [...new Set(ros.filter(s => s.c === $('selCentre').value).map(s => s.b))];
+    const bs = [...new Set(ROSTER.filter(s => s[0] === $('selCentre').value).map(s => s[1]))];
     $('selBatch').innerHTML = '<option value="">Select batch</option>' + bs.map(b => `<option>${esc(b)}</option>`).join('');
     fillName();
   };
   const fillName = () => {
-    const ns = ros.filter(s => s.c === $('selCentre').value && s.b === $('selBatch').value);
-    $('selName').innerHTML = '<option value="">Select your name</option>' + ns.map(s => `<option value="${esc(s.id)}">${esc(s.n)}</option>`).join('');
+    const ns = ROSTER.filter(s => s[0] === $('selCentre').value && s[1] === $('selBatch').value);
+    $('selName').innerHTML = '<option value="">Select your name</option>' + ns.map(s => `<option value="${esc(s[3])}">${esc(s[2])}</option>`).join('');
     toggleCode();
   };
   const toggleCode = () => {
-    const st = B.roster.find(s => s.id === $('selName').value);
-    $('codeWrap').classList.toggle('hide', !!st && !st.k);
+    const st = ROSTER.find(s => s[3] === $('selName').value);
+    $('codeWrap').classList.toggle('hide', !!st && !st[4]);
   };
   $('selCentre').onchange = fillBatch; $('selBatch').onchange = fillName; $('selName').onchange = toggleCode;
   fillBatch();
@@ -324,257 +361,316 @@ function fillLogin() {
 async function doLogin() {
   const id = $('selName').value;
   if (!id) { $('loginMsg').textContent = 'Please select your centre, batch and name.'; return; }
-  $('btnLogin').disabled = true; $('loginMsg').textContent = ''; $('btnLogin').textContent = 'Entering…';
+  $('btnLogin').disabled = true; $('loginMsg').textContent = ''; $('btnLogin').textContent = 'Logging in…';
   let r;
-  try { r = await withRetry(() => apiPost({ action: 'login', id, code: $('inpCode').value.trim() }), 8); }
+  try { r = await withRetry(() => post({ action: 'login', id, code: $('inpCode').value.trim() }), 10); }
   catch (e) { r = { ok: false, msg: 'Could not reach the server. Please try again.' }; }
-  $('btnLogin').disabled = false; $('btnLogin').textContent = 'Enter CMAT Clash';
+  $('btnLogin').disabled = false; $('btnLogin').textContent = 'Log in';
   if (!r.ok) { $('loginMsg').textContent = r.msg || 'Login failed.'; return; }
-  startSession(r);
-}
 
-function startSession(r) {
-  S = {
-    student: r.student, token: r.token, startedAt: r.startedAt, offset: r.serverNow - Date.now(),
-    status: r.status, answers: r.answers || {}, roomTimes: r.roomTimes || {}, marked: {}, seen: {},
-    room: null, qi: 0, lastTick: Date.now(), lastSyncAt: 0
-  };
-  // merge with anything saved on this computer (newer than the last server save)
+  B = { event: r.event, rooms: r.rooms };
+  S = { student: r.student, token: r.token, offset: 0, st: r.st, sa: r.sa, startAt: r.startAt, la: 0, cur: '', done: [],
+        enteredAt: 0, effMin: 0, w: 0, e: r.e, ans: Object.assign({}, r.ans || {}), qs: {}, marked: {}, seen: {}, qi: 0 };
+  // merge what this computer saved (it may be newer than the last server save)
   try {
-    const L = JSON.parse(localStorage.getItem(lsKey()) || 'null');
-    if (L && L.startedAt === S.startedAt) {
-      Object.assign(S.answers, L.answers || {});
-      S.marked = L.marked || {}; S.seen = L.seen || {};
-      for (const k in (L.roomTimes || {})) S.roomTimes[k] = Math.max(S.roomTimes[k] || 0, L.roomTimes[k]);
-    }
+    const L = JSON.parse(localStorage.getItem('cmatclash_' + r.student.id) || 'null');
+    if (L && r.cur && L.cur === r.cur) Object.assign(S.ans, L.ans || {});
+    if (L) { S.marked = L.marked || {}; S.seen = L.seen || {}; if (L.e === r.e) S.w = L.w || 0; }
   } catch (e) {}
   $('who').textContent = `${S.student.name} · ${S.student.batch} · ${S.student.centre}`;
-  if (S.status === 'SUBMITTED') return showDone(r.result);
-  $('clock').classList.remove('hide'); $('ticker').classList.remove('hide');
-  setSave('ok', 'Connected');
-  renderLobby(); show('scrLobby');
-  ticking = setInterval(tick, 1000);
-  scheduleSync(8000 + Math.random() * 20000);
-  window.addEventListener('beforeunload', e => { if (S && S.status !== 'SUBMITTED') { saveLocal(); e.preventDefault(); e.returnValue = ''; } });
+  if (!apply(r)) return;
+  $('ruleWarn').innerHTML = `You get <b>${B.event.maxWarnings} warnings</b>. On the <b>${B.event.maxWarnings + 1}th</b>, your CMAT Clash stops and only your faculty can restart it.`;
+  const back = S.cur || S.done.length;
+  $('gateTitle').textContent = back ? 'Welcome back' : 'Before you start';
+  $('btnGate').textContent = back ? 'Continue in full screen' : 'Start in full screen';
+  $('btnGate').onclick = () => { enterFS(); beginSession(); };
+  show('scrGate');
+  if (S.st === 'READY') waitForStart();
+}
+
+/* ---------- waiting for the start signal ---------- */
+// The browser checks every ~20 s. Once the start time is known, the countdown runs on
+// this computer, and the event starts at that second WITHOUT any server call.
+function waitForStart() {
+  $('gateWait').classList.remove('hide');
+  $('btnGate').disabled = true;
+  const poll = async () => {
+    if (S.startAt || S.st !== 'READY') return;
+    try { apply(await call('sync', {}, 2)); } catch (e) {}
+    if (!S.startAt && S.st === 'READY') setTimeout(poll, 15000 + Math.random() * 10000);
+  };
+  setTimeout(poll, 10000 + Math.random() * 10000);
+  const t = setInterval(() => {
+    if (S.st !== 'READY') { clearInterval(t); readyToGo(); return; }
+    if (!S.startAt) { $('gateWaitTitle').textContent = 'Logged in ✓. Waiting for the start signal…'; $('gateCount').textContent = ''; return; }
+    const left = (S.startAt - now()) / 1000;
+    $('gateWaitTitle').textContent = 'CMAT Clash starts in';
+    $('gateCount').textContent = fmt(left);
+    if (left <= 0) { clearInterval(t); S.st = 'IN_PROGRESS'; S.sa = Math.max(S.startAt, 0); readyToGo(); }
+  }, 250);
+}
+function readyToGo() {
+  $('gateWaitTitle').textContent = 'Started! Click below to begin.';
+  $('gateCount').textContent = '';
+  $('btnGate').disabled = false;
+}
+
+function beginSession() {
+  if (started) return; started = true;
+  $('gateWait').classList.add('hide');
+  monitoring = true;
+  $('clock').classList.remove('hide'); $('save').classList.remove('hide');
+  setSave('ok', 'Ready');
+  if (!ticker) ticker = setInterval(tick, 1000);
+  tick();
+  scheduleSync(5000 + Math.random() * B.event.syncSec * 1000);  // spread students out
+  goWhereNeeded();
+}
+function goWhereNeeded() {
+  if (S.cur && !qs(S.cur).length) return doEnter(S.cur);   // questions not on this computer yet
+  if (S.cur) openRoom(); else renderLobby();
+}
+
+/* ---------- full screen + warnings ---------- */
+function enterFS() {
+  ignoreUntil = Date.now() + 2000;
+  const el = document.documentElement;
+  if (document.fullscreenEnabled && !document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+}
+function needFS() { return document.fullscreenEnabled && !document.fullscreenElement; }
+
+function violation(kind) {
+  if (!monitoring || !S || S.st !== 'IN_PROGRESS' || finishing) return;
+  const t = Date.now();
+  if (t < ignoreUntil || t - lastViol < 3000) return;   // one action = one warning
+  lastViol = t;
+  S.w++; saveLocal(); updateWarnPill();
+  const max = B.event.maxWarnings;
+  if (S.w > max) { S.st = 'TERMINATED'; showTerminated(); }
+  else showWarning(kind);
+  call('violation', { w: S.w, e: S.e }, 10).then(apply).catch(() => {});
+}
+function updateWarnPill() {
+  const p = $('warnPill');
+  if (!S || !S.w) { p.classList.add('hide'); return; }
+  p.classList.remove('hide'); p.textContent = `Warnings ${Math.min(S.w, B.event.maxWarnings)}/${B.event.maxWarnings}`;
+}
+function showWarning(kind) {
+  const what = { tab: 'You switched away from the exam.', focus: 'The exam window lost focus.', fullscreen: 'You left full screen.' }[kind] || '';
+  const left = B.event.maxWarnings - S.w;
+  overlay('Warning', `<div class="warnbig">${S.w} / ${B.event.maxWarnings}</div><p>${what}<br>${left > 0 ? `You can get ${left} more warning${left > 1 ? 's' : ''}. The one after that will <b>stop your CMAT Clash</b>.` : 'This was your last warning. The next one will <b>stop your CMAT Clash</b>.'}</p>`,
+    [['Return to full screen', 'green', () => { closeOverlay(); enterFS(); }]], true);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) violation('tab'); });
+window.addEventListener('blur', () => violation('focus'));
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) return;
+  violation('fullscreen');
+  setTimeout(() => {
+    if (monitoring && S && S.st === 'IN_PROGRESS' && needFS() && $('overlay').classList.contains('hide'))
+      overlay('Full screen needed', '<p>Please return to full screen to continue.</p>', [['Return to full screen', 'green', () => { closeOverlay(); enterFS(); }]], true);
+  }, 400);
+});
+['contextmenu', 'copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => { if (monitoring) e.preventDefault(); }));
+document.addEventListener('keydown', e => {
+  if (!monitoring) return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && 'acpsuvx'.includes(k)) e.preventDefault();
+  if (k === 'f12' || k === 'printscreen') e.preventDefault();
+});
+
+function showTerminated() {
+  monitoring = false;
+  closeOverlay();
+  msg('Your CMAT Clash has been stopped', `You reached the ${B.event.maxWarnings + 1}th warning. Please call your invigilator. If your faculty allows you to continue, this page will open again by itself. Do not close it.`);
+  scheduleSync(10000);
+}
+function showResumeAfterReenable() {
+  closeOverlay();
+  S.w = 0; updateWarnPill(); saveLocal();
+  $('gateWait').classList.add('hide');
+  $('gateTitle').textContent = 'You can continue';
+  $('btnGate').textContent = 'Continue in full screen';
+  $('btnGate').disabled = false;
+  $('btnGate').onclick = () => { enterFS(); monitoring = true; goWhereNeeded(); };
+  show('scrGate');
 }
 
 /* ---------- clock ---------- */
 function tick() {
-  if (!S || S.status === 'SUBMITTED') return;
-  const now = Date.now(), dt = Math.min((now - S.lastTick) / 1000, 5);
-  S.lastTick = now;
-  if (S.room) S.roomTimes[S.room] = (S.roomTimes[S.room] || 0) + dt;
+  if (!S || S.st === 'SUBMITTED' || finishing) return;
   const left = timeLeft();
   $('clock').textContent = fmt(left);
   $('clock').classList.toggle('low', left < 600);
-  saveLocal();
-  if (S.room) updateRoomMin(); else if (Math.floor(now / 1000) % 2 === 0) renderLobby();
-  if (Math.floor(now / 1000) % 5 === 0) renderTicker();
-  if (left <= 0) finalSubmit(true);
-}
-
-function renderTicker() {
-  const parts = B.rooms.map(r => {
-    const a = answeredIn(r), up = minMet(r);
-    return `<b>${esc(r.name.toUpperCase())}</b> ${a}/${r.questions.length} <span class="${up ? 'up' : 'dn'}">${up ? '▲ min met' : '▼ ' + fmt(r.minSec - spent(r.id)) + ' to go'}</span>`;
-  });
-  $('tickerTrack').innerHTML = parts.join(' &nbsp;&nbsp;│&nbsp;&nbsp; ');
+  if (!$('scrLobby').classList.contains('hide')) updateLobbyStats();
+  if (!$('scrRoom').classList.contains('hide')) updateRoomMin();
+  if (left <= 0 && (S.st === 'IN_PROGRESS' || S.st === 'TERMINATED')) timeUp();
 }
 
 /* ---------- lobby ---------- */
+function updateLobbyStats() {
+  $('stLeft').textContent = fmt(timeLeft());
+  $('stNeed').textContent = fmt(needSec());
+  $('stDone').textContent = `${S.done.length}/${B.rooms.length}`;
+}
 function renderLobby() {
+  $('lobbyTitle').textContent = S.done.length ? 'Choose your next room' : 'Choose your first room';
   $('rooms').innerHTML = B.rooms.map(r => {
-    const met = minMet(r), pct = Math.min(100, r.minSec ? spent(r.id) / r.minSec * 100 : 100);
-    return `<button class="room" data-r="${r.id}">
+    const done = S.done.includes(r.id), pos = S.done.indexOf(r.id) + 1;
+    return `<button class="room" data-r="${r.id}" ${done ? 'disabled' : ''}>
       <div class="top"><span class="ic">${r.icon}</span>
-        <span class="chip ${met ? 'done' : ''}">${met ? 'Minimum met ✓' : fmt(r.minSec - spent(r.id)) + ' to go'}</span></div>
+        <span class="chip ${done ? 'done' : ''}">${done ? 'Submitted ✓ (#' + pos + ')' : 'Minimum ' + fmt(r.minSec)}</span></div>
       <h3>${esc(r.name)}</h3>
-      <div class="sub">${r.questions.length} questions · minimum ${fmt(r.minSec)}</div>
-      <div class="bar"><i class="${met ? 'done' : ''}" style="width:${pct}%"></i></div>
-      <div class="row2"><span>Answered ${answeredIn(r)}/${r.questions.length}</span><span>Time here ${fmt(spent(r.id))}</span></div>
+      <div class="s2">${r.n} questions${done ? ' · locked' : ''}</div>
     </button>`;
   }).join('');
-  document.querySelectorAll('.room').forEach(b => b.onclick = () => enterRoom(b.dataset.r));
-  const pending = B.rooms.filter(r => !minMet(r)).length;
-  $('btnSubmit').disabled = pending > 0;
-  $('submitInfo').textContent = pending
-    ? `${pending} room${pending > 1 ? 's' : ''} still below the minimum time. Submit unlocks when every room is done.`
-    : 'All minimum times met. You can keep working or submit now.';
+  document.querySelectorAll('.room:not(:disabled)').forEach(b => b.onclick = () => askEnter(b.dataset.r));
+  updateLobbyStats();
+  show('scrLobby');
+}
+function askEnter(rid) {
+  const r = room(rid), left = timeLeft();
+  const others = B.rooms.filter(x => x.id !== rid && !S.done.includes(x.id)).reduce((a, x) => a + x.minSec, 0);
+  const waived = left < r.minSec + others;
+  overlay(`Enter ${r.icon} ${esc(r.name)}?`,
+    `<p>${waived ? 'Time is short, so there is <b>no minimum time</b> for this room.' : `You must stay here at least <b>${fmt(r.minSec)}</b>.`}<br>After you submit this room, you <b>cannot come back</b>.</p>`,
+    [['Cancel', 'ghost', closeOverlay], ['Enter room', 'green', () => doEnter(rid)]]);
+}
+async function doEnter(rid) {
+  overlay('Opening room…', '<p>Getting the questions. Please wait.</p>', []);
+  // in the first minute everyone opens a room together: spread those requests over ~6 s
+  if (S.sa && now() - S.sa < 60000 && !S.done.length) await sleep(Math.random() * 6000);
+  try {
+    const r = await call('enter', { room: rid }, 10);
+    closeOverlay();
+    if (!apply(r)) return;
+    if (!r.ok) {
+      if (r.st === 'READY') { overlay('Not started yet', '<p>The server has not started your centre yet. Trying again…</p>', []); await sleep(4000); return doEnter(rid); }
+      overlay('Could not open', `<p>${esc(r.msg || '')}</p>`, [['OK', '', () => { closeOverlay(); goWhereNeeded(); }]]); return;
+    }
+    S.qi = 0; openRoom();
+  } catch (e) {
+    overlay('Network problem', '<p>Could not open the room. Please try again.</p>', [['OK', '', () => { closeOverlay(); if (!S.cur) renderLobby(); }]]);
+  }
 }
 
 /* ---------- room ---------- */
-function enterRoom(rid) {
-  S.room = rid; S.qi = 0;
-  const r = room(rid);
+function openRoom() {
+  const r = room(S.cur);
+  if (S.qi >= qs(S.cur).length) S.qi = 0;
   $('rvTitle').textContent = r.icon + ' ' + r.name;
   renderQ(); show('scrRoom');
-  syncSoon();
 }
-function leaveRoom() { S.room = null; renderLobby(); show('scrLobby'); syncSoon(); }
 function updateRoomMin() {
-  const r = room(S.room), met = minMet(r);
+  if (!S.cur) return;
+  const ml = minLeftInRoom(), met = ml <= 0;
   $('rvMin').className = 'mintime' + (met ? ' done' : '');
-  $('rvMin').textContent = met ? 'Minimum time met ✓  (time here ' + fmt(spent(r.id)) + ')' : 'Minimum time: ' + fmt(r.minSec - spent(r.id)) + ' left';
+  $('rvMin').textContent = S.effMin === 0 ? 'No minimum time (time is short)' : met ? 'Minimum time done ✓' : 'Minimum time left: ' + fmt(ml);
+  $('btnSubmitRoom').disabled = !met;
+  $('submitHint').textContent = met ? 'After you submit, this room is locked.' : 'Unlocks in ' + fmt(ml) + '.';
 }
 function renderQ() {
-  const r = room(S.room), q = r.questions[S.qi];
+  const list = qs(S.cur), q = list[S.qi];
+  if (!q) return;
   S.seen[q.id] = 1;
   $('qPassage').classList.toggle('hide', !q.passage);
   $('qPassage').textContent = q.passage;
-  $('qNo').textContent = `Question ${S.qi + 1} of ${r.questions.length}`;
+  $('qNo').textContent = `Question ${S.qi + 1} of ${list.length}`;
   $('qText').textContent = q.text;
   $('qOpts').innerHTML = q.opts.map((o, i) =>
-    `<button class="opt ${S.answers[q.id] === LETTERS[i] ? 'sel' : ''}" data-a="${LETTERS[i]}"><b>${LETTERS[i]}</b><span>${esc(o)}</span></button>`).join('');
-  document.querySelectorAll('.opt').forEach(b => b.onclick = () => { S.answers[q.id] = b.dataset.a; saveLocal(); renderQ(); });
+    `<button class="opt ${S.ans[q.id] === LETTERS[i] ? 'sel' : ''}" data-a="${LETTERS[i]}"><b>${LETTERS[i]}</b><span>${esc(o)}</span></button>`).join('');
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (finishing) return; S.ans[q.id] = b.dataset.a; saveLocal(); renderQ(); });
   $('btnMark').textContent = S.marked[q.id] ? 'Unmark review' : 'Mark for review';
   $('btnPrev').disabled = S.qi === 0;
-  $('btnNext').textContent = S.qi === r.questions.length - 1 ? 'Back to rooms' : 'Next →';
-  $('pal').innerHTML = r.questions.map((x, i) => {
-    const c = S.marked[x.id] ? 'mark' : S.answers[x.id] ? 'ans' : S.seen[x.id] ? 'seen' : '';
+  $('btnNext').disabled = S.qi === list.length - 1;
+  $('pal').innerHTML = list.map((x, i) => {
+    const c = S.marked[x.id] ? 'mark' : S.ans[x.id] ? 'ans' : S.seen[x.id] ? 'seen' : '';
     return `<button class="${c} ${i === S.qi ? 'cur' : ''}" data-i="${i}">${i + 1}</button>`;
   }).join('');
   document.querySelectorAll('#pal button').forEach(b => b.onclick = () => { S.qi = +b.dataset.i; renderQ(); });
   updateRoomMin();
 }
-$('btnBack').onclick = leaveRoom;
 $('btnPrev').onclick = () => { if (S.qi > 0) { S.qi--; renderQ(); } };
-$('btnNext').onclick = () => { const r = room(S.room); if (S.qi < r.questions.length - 1) { S.qi++; renderQ(); } else leaveRoom(); };
-$('btnClear').onclick = () => { const q = room(S.room).questions[S.qi]; delete S.answers[q.id]; saveLocal(); renderQ(); };
-$('btnMark').onclick = () => { const q = room(S.room).questions[S.qi]; if (S.marked[q.id]) delete S.marked[q.id]; else S.marked[q.id] = 1; saveLocal(); renderQ(); };
+$('btnNext').onclick = () => { if (S.qi < qs(S.cur).length - 1) { S.qi++; renderQ(); } };
+$('btnClear').onclick = () => { const q = qs(S.cur)[S.qi]; delete S.ans[q.id]; saveLocal(); renderQ(); };
+$('btnMark').onclick = () => { const q = qs(S.cur)[S.qi]; if (S.marked[q.id]) delete S.marked[q.id]; else S.marked[q.id] = 1; saveLocal(); renderQ(); };
 
-/* ---------- auto-save ---------- */
-function payload(final) {
-  return { action: 'sync', id: S.student.id, token: S.token, answers: S.answers, roomTimes: S.roomTimes, final: !!final };
-}
-function scheduleSync(ms) { clearTimeout(syncTimer); syncTimer = setTimeout(doSync, ms); }
-function syncSoon() { if (Date.now() - S.lastSyncAt > 30000 && !syncing) scheduleSync(3000 + Math.random() * 6000); }
-async function doSync() {
-  if (!S || S.status === 'SUBMITTED' || submitting) return;
-  if (syncing) return scheduleSync(5000);
-  syncing = true; setSave('saving', 'Saving…');
-  try {
-    const r = await withRetry(() => apiPost(payload(false)), 5);
-    if (r.auth) { setSave('off', 'Please log in again'); syncing = false; return; }
-    S.lastSyncAt = Date.now();
-    if (r.serverNow) S.offset = r.serverNow - Date.now();
-    setSave('ok', 'Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-    if (r.status === 'SUBMITTED') { S.status = 'SUBMITTED'; showDone(r.result); }
-  } catch (e) {
-    setSave('off', 'Offline: answers safe on this computer');
-  }
-  syncing = false;
-  if (S.status !== 'SUBMITTED') scheduleSync(B.event.syncSec * 1000 + Math.random() * 20000);
-}
-
-/* ---------- submit ---------- */
-$('btnSubmit').onclick = () => {
-  const att = Object.keys(S.answers).length, tot = B.rooms.reduce((a, r) => a + r.questions.length, 0);
-  overlay('Submit CMAT Clash?', `You have answered ${att} of ${tot} questions. You cannot change answers after submitting.`,
-    [['Keep working', 'ghost', closeOverlay], ['Yes, submit', 'green', () => { closeOverlay(); finalSubmit(false); }]]);
+$('btnSubmitRoom').onclick = () => {
+  const r = room(S.cur), a = Object.keys(roomAns(S.cur)).length;
+  const last = S.done.length === B.rooms.length - 1;
+  overlay(`Submit ${esc(r.name)}?`,
+    `<p>You answered <b>${a} of ${qs(S.cur).length}</b> questions.<br>After submitting, you <b>cannot come back</b> to this room.${last ? '<br>This is your last room. CMAT Clash will finish.' : ''}</p>`,
+    [['Keep working', 'ghost', closeOverlay], ['Yes, submit room', 'green', doSubmitRoom]]);
 };
-async function finalSubmit(auto) {
-  if (submitting || S.status === 'SUBMITTED') return;
-  submitting = true; S.room = null;
-  clearTimeout(syncTimer);
-  overlay(auto ? 'Time is up!' : 'Submitting…', 'Saving your answers. Please do not close this page.', []);
-  const r = await withRetry(() => apiPost(payload(true)));  // keeps trying until saved
-  S.status = 'SUBMITTED'; saveLocal(); closeOverlay();
-  showDone(r.result);
+async function doSubmitRoom() {
+  const rid = S.cur;
+  overlay('Submitting room…', '<p>Saving your answers. Please wait.</p>', []);
+  try {
+    const r = await call('submitRoom', { room: rid, ans: roomAns(rid), w: S.w, e: S.e, enteredAt: S.enteredAt, effMin: S.effMin }, 0); // keeps trying
+    closeOverlay();
+    if (!apply(r)) return;
+    if (!r.ok) { overlay('Not yet', `<p>${esc(r.msg || '')}</p>`, [['OK', '', () => { closeOverlay(); goWhereNeeded(); }]]); return; }
+    setSave('ok', 'Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    S.qi = 0; renderLobby();
+  } catch (e) { closeOverlay(); }
 }
-function showDone(result) {
-  clearInterval(ticking); clearTimeout(syncTimer);
-  $('clock').classList.add('hide'); $('ticker').classList.add('hide');
-  setSave('ok', 'Submitted ✓');
-  if (result && result.score !== undefined && result.score !== '') {
-    $('doneScore').classList.remove('hide'); $('doneScore').textContent = result.score + ' points';
-  }
-  $('doneTable').innerHTML = '<tr><th>Room</th><th>Answered</th><th>Time spent</th></tr>' +
-    B.rooms.map(r => `<tr><td>${r.icon} ${esc(r.name)}</td><td>${answeredIn(r)} / ${r.questions.length}</td><td>${fmt(spent(r.id))}</td></tr>`).join('');
+
+/* ---------- auto-save every SYNC_SEC ---------- */
+function scheduleSync(ms) { clearTimeout(syncTimer); syncTimer = setTimeout(doSync, ms); }
+async function doSync() {
+  if (!S || S.st === 'SUBMITTED' || finishing) return;
+  if (syncBusy) return scheduleSync(5000);
+  syncBusy = true;
+  if (S.st === 'IN_PROGRESS') setSave('saving', 'Saving…');
+  try {
+    const r = await call('sync', { room: S.cur, ans: S.cur ? roomAns(S.cur) : null, w: S.w, e: S.e }, 3);
+    apply(r);
+    if (S.st === 'IN_PROGRESS') setSave('ok', 'Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+  } catch (e) {}
+  syncBusy = false;
+  if (S.st === 'IN_PROGRESS') scheduleSync(B.event.syncSec * 1000);
+  else if (S.st === 'TERMINATED') scheduleSync(10000);
+}
+
+/* ---------- time up ---------- */
+// Everyone at a centre reaches time-up in the same second, so each browser
+// locks the paper at once but sends its final save at a random moment within 20 s.
+async function timeUp() {
+  if (finishing) return;
+  finishing = true; monitoring = false; clearTimeout(syncTimer);
+  overlay('Time is up!', '<p>Your answers are locked. Saving them now; please do not close this page.</p>', []);
+  await sleep(Math.random() * 20000);
+  let r = await call('finish', { room: S.cur, ans: S.cur ? roomAns(S.cur) : null }, 0); // keeps trying until saved
+  while (!r.final && !r.auth) { await sleep(5000 + Math.random() * 5000); r = await call('finish', { room: S.cur, ans: S.cur ? roomAns(S.cur) : null }, 0); }
+  closeOverlay();
+  showDone(r);
+}
+function showDone(r) {
+  monitoring = false; finishing = true;
+  clearInterval(ticker); clearTimeout(syncTimer);
+  S.st = 'SUBMITTED'; saveLocal();
+  closeOverlay();
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  $('clock').classList.add('hide'); $('warnPill').classList.add('hide'); $('netbar').classList.add('hide');
+  setSave('ok', 'Finished ✓');
+  if (r && r.result) { $('doneScore').classList.remove('hide'); $('doneScore').textContent = r.result.score + ' points'; }
+  const sum = (r && r.sum) || [];
+  $('doneTable').innerHTML = '<tr><th>Order</th><th>Room</th><th>Answered</th><th>Time spent</th></tr>' +
+    sum.map((x, i) => { const rm = room(x.r); return `<tr><td>${x.skip ? '–' : i + 1}</td><td>${rm.icon} ${esc(rm.name)}</td><td>${x.skip ? 'Not attempted' : x.a + ' / ' + rm.n}</td><td>${x.skip ? '–' : fmt(x.t / 1000)}</td></tr>`; }).join('');
   show('scrDone');
 }
 
-/* ---------- overlay ---------- */
-function overlay(t, txt, btns) {
-  $('ovTitle').textContent = t; $('ovText').textContent = txt;
+/* ---------- misc ---------- */
+function stopAll() { monitoring = false; clearInterval(ticker); clearTimeout(syncTimer); }
+function msg(t, txt) { $('msgTitle').textContent = t; $('msgText').textContent = txt; show('scrMsg'); }
+function overlay(t, html, btns, danger) {
+  $('ovTitle').innerHTML = t; $('ovBody').innerHTML = html;
   $('ovBtns').innerHTML = '';
   btns.forEach(([label, cls, fn]) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = label; b.onclick = fn; $('ovBtns').appendChild(b); });
+  $('overlay').classList.toggle('danger', !!danger);
   $('overlay').classList.remove('hide');
 }
 function closeOverlay() { $('overlay').classList.add('hide'); }
-
-/* =====================================================
-   OFFLINE DEMO (used only when SCRIPT_URL is empty)
-   ===================================================== */
-const Mock = (() => {
-  const SCALE = 0.05; // 240 min → 12 min, so the demo is quick
-  const di = 'Sales (₹ crore) of four companies in 2025 — P: 120, Q: 90, R: 150, S: 140.';
-  const rooms = [
-    ['R1','Quant','📈',30],['R2','DI','📊',30],['R3','LR','🧩',25],['R4','Verbal Ability','📖',15],['R5','GK','🌍',10],['R6','I&E','💡',10]
-  ];
-  const Q = {
-    R1: [['', 'If 20% of a number is 30, what is 45% of the same number?', ['60','67.5','72.5','75'], 'B'],
-         ['', 'An item is marked 40% above cost and sold at a 10% discount. What is the profit %?', ['24%','26%','30%','36%'], 'B'],
-         ['', 'What is the average of the first 10 natural numbers?', ['5','6','5.5','4.5'], 'C']],
-    R2: [[di, 'What are the total sales of the four companies?', ['480','490','500','510'], 'C'],
-         [di, "R's sales are what percent of the total sales?", ['30%','25%','28%','32%'], 'A'],
-         [di, "By what percent are P's sales more than Q's sales?", ['25%','30%','35%','33.33%'], 'D']],
-    R3: [['', 'Find the next number: 2, 6, 12, 20, 30, ?', ['40','42','44','48'], 'B'],
-         ['', 'Ravi walks 5 km north, turns right and walks 3 km, then turns right and walks 5 km. In which direction is he from the start?', ['North','South','East','West'], 'C'],
-         ['', 'If CAT is coded as DBU, how is DOG coded?', ['EPH','CNF','EOH','DPH'], 'A']],
-    R4: [['', 'Choose the synonym of ABUNDANT.', ['Scarce','Plentiful','Rare','Meagre'], 'B'],
-         ['', 'Choose the antonym of TRANSPARENT.', ['Clear','Lucid','Opaque','Obvious'], 'C'],
-         ['', 'Choose the correctly spelt word.', ['Accomodate','Acommodate','Acomodate','Accommodate'], 'D']],
-    R5: [['', 'Which body conducts CMAT?', ['UPSC','NTA','AICTE','UGC'], 'B'],
-         ['', 'Where is the headquarters of the Reserve Bank of India?', ['New Delhi','Kolkata','Mumbai','Chennai'], 'C'],
-         ['', 'What is the currency of Japan?', ['Yen','Yuan','Won','Baht'], 'A']],
-    R6: [['', 'MSME stands for:', ['Medium and Small Manufacturing Enterprises','Micro, Small and Medium Enterprises','Micro and Small Market Economy','Ministry of Small and Medium Enterprises'], 'B'],
-         ['', 'In which year was the Startup India initiative launched?', ['2014','2015','2016','2018'], 'C'],
-         ['', 'Money given to a startup at the very early idea stage is called:', ['IPO','Series C','Debt restructuring','Seed funding'], 'D']]
-  };
-  const key = {};
-  const bundle = {
-    event: { name: 'CMAT Clash', durationSec: Math.round(240 * 60 * SCALE), syncSec: 120, showScore: true },
-    rooms: rooms.map(([id, name, icon, min]) => ({ id, name, icon, minSec: Math.round(min * 60 * SCALE),
-      questions: Q[id].map((q, i) => { key[id + '-' + (i + 1)] = q[3]; return { id: id + '-' + (i + 1), no: i + 1, passage: q[0], text: q[1], opts: q[2] }; }) })),
-    roster: [
-      { c: 'Ahmedabad', b: '27CNS01', n: 'Aarav Patel', id: 'AHM001', k: 1 },
-      { c: 'Ahmedabad', b: '27CNS01', n: 'Diya Shah', id: 'AHM002', k: 1 },
-      { c: 'Ahmedabad', b: '27CNS02', n: 'Kabir Mehta', id: 'AHM003', k: 1 },
-      { c: 'Vadodara', b: 'VDR01', n: 'Isha Desai', id: 'VDR001', k: 1 },
-      { c: 'Vadodara', b: 'VDR01', n: 'Rohan Joshi', id: 'VDR002', k: 1 }
-    ]
-  };
-  const db = JSON.parse(localStorage.getItem('cmatclash_mockdb') || '{}');
-  const persist = () => localStorage.setItem('cmatclash_mockdb', JSON.stringify(db));
-  const score = a => { let c = 0, w = 0; for (const q in a) (a[q] === key[q] ? c++ : w++); return { score: c * 4 - w, att: c + w, cor: c, wr: w }; };
-  return {
-    async get(action) {
-      await sleep(300);
-      if (action === 'bundle') return { ok: true, bundle };
-      return { ok: true };
-    },
-    async post(p) {
-      await sleep(400);
-      if (p.action === 'login') {
-        const st = bundle.roster.find(s => s.id === p.id);
-        if (!st) return { ok: false, msg: 'Student not found.' };
-        if (p.code !== '1234') return { ok: false, msg: 'Wrong code. (Demo code is 1234)' };
-        const d = db[p.id] || (db[p.id] = { name: st.n, centre: st.c, batch: st.b, startedAt: Date.now(), status: 'IN_PROGRESS', answers: {}, roomTimes: {} });
-        persist();
-        return { ok: true, token: 'demo', serverNow: Date.now(), startedAt: d.startedAt, status: d.status,
-          student: { id: p.id, name: st.n, centre: st.c, batch: st.b }, answers: d.answers, roomTimes: d.roomTimes,
-          result: d.status === 'SUBMITTED' ? score(d.answers) : null };
-      }
-      if (p.action === 'sync') {
-        const d = db[p.id]; if (!d) return { ok: false, auth: true };
-        if (d.status === 'SUBMITTED') return { ok: true, status: 'SUBMITTED', serverNow: Date.now() };
-        d.answers = p.answers; d.roomTimes = p.roomTimes; if (p.final) d.status = 'SUBMITTED'; persist();
-        return { ok: true, status: d.status, serverNow: Date.now(), result: p.final ? score(d.answers) : null };
-      }
-      return { ok: false };
-    }
-  };
-})();
 
 init();
 </script>
