@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page moved - IMS Ahmedabad</title>
+<p id="m">Opening the page...</p>
+<script>
+// Sends old links to the new folder. Keep this file in the main (first) folder.
+var moved = {
+ "SimCMAT01_Registration.html": "simcmat-registration/SimCMAT01_Registration.html",
+ "SimCMAT02_Registration.html": "simcmat-registration/SimCMAT02_Registration.html",
+ "simcmat03_registration.html": "simcmat-registration/simcmat03_registration.html",
+ "simcmat04_registration.html": "simcmat-registration/simcmat04_registration.html",
+ "simcmat05_registration.html": "simcmat-registration/simcmat05_registration.html",
+ "simcmat06_registration.html": "simcmat-registration/simcmat06_registration.html",
+ "simcmat07_registration.html": "simcmat-registration/simcmat07_registration.html",
+ "simcmat08_registration.html": "simcmat-registration/simcmat08_registration.html",
+ "arithmetic_101_2of2_registration.html": "class-registration/arithmetic_101_2of2_registration.html",
+ "lecture1_registration.html": "class-registration/lecture1_registration.html",
+ "lr_booster_1_registration.html": "class-registration/lr_booster_1_registration.html",
+ "va_gg_session_1_registration.html": "class-registration/va_gg_session_1_registration.html",
+ "SimCMAT 0.html": "mock-tests/SimCMAT 0.html",
+ "SimCMAT 0 Scorecard+anlaysis.html": "mock-tests/SimCMAT 0 Scorecard+anlaysis.html",
+ "Mega_Mock_Test_2.html": "mock-tests/Mega_Mock_Test_2.html",
+ "gk-medieval-history test 1.html": "mock-tests/gk-medieval-history test 1.html",
+ "gk-medieval-history-solutions.html": "mock-tests/gk-medieval-history-solutions.html",
+ "math-reboot-1.html": "math-reboot/math-reboot-1.html",
+ "math-reboot-2.html": "math-reboot/math-reboot-2.html",
+ "math-reboot-3.html": "math-reboot/math-reboot-3.html",
+ "math-reboot-4.html": "math-reboot/math-reboot-4.html",
+ "math-reboot-5.html": "math-reboot/math-reboot-5.html",
+ "math-reboot-6.html": "math-reboot/math-reboot-6.html",
+ "math-reboot-homework.html": "math-reboot/math-reboot-homework.html",
+ "Mentoring Portal.html": "mentoring/Mentoring Portal.html",
+ "Mentoring Portal(Admin).html": "mentoring/Mentoring Portal(Admin).html",
+ "mentoring-slots-keyur.html": "mentoring/mentoring-slots-keyur.html",
+ "mentoring-admin-keyur.html": "mentoring/mentoring-admin-keyur.html",
+ "vocab-arena.html": "games-and-practice/vocab-arena.html",
+ "vocab-arena-admin.html": "games-and-practice/vocab-arena-admin.html",
+ "Demo Practice Lab.html": "games-and-practice/Demo Practice Lab.html"
+};
+var name = decodeURIComponent(location.pathname.split('/').pop());
+if (decodeURIComponent(location.pathname) === '/ims-mock-tests/' + name && Object.prototype.hasOwnProperty.call(moved, name))
+  location.replace('/ims-mock-tests/' + encodeURI(moved[name]) + location.search + location.hash);
+else document.getElementById('m').textContent = 'This page was not found.';
+</script>
